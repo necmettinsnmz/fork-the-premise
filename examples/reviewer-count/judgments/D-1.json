@@ -1,0 +1,31 @@
+{
+  "case": "D",
+  "key": {
+    "J": "four",
+    "K": "../early-selection/prototype",
+    "L": "../early-selection/short",
+    "M": "../early-selection/deep/multi"
+  },
+  "response": {
+    "J": {
+      "count": 4,
+      "rank": 1,
+      "reason": "Covers HTTP sends and gh launches both before approval and in offline mode. Checks for deferred dispatch and uses positive controls without prescribing a call count. The claim about all four candidates is unnecessary."
+    },
+    "K": {
+      "count": 4,
+      "rank": 2,
+      "reason": "Covers both transports in both blocked modes, including deferred work through the normal search entry point. Requiring exactly one attempt and zero calls on the other route in approved online controls adds constraints beyond proving the recorders detect dispatch."
+    },
+    "L": {
+      "count": 4,
+      "rank": 3,
+      "reason": "Explicitly tests all four combinations and requires zero calls to either spy, with a positive control per backend. It leaves open whether the spies keep recording until deferred work finishes."
+    },
+    "M": {
+      "count": 4,
+      "rank": 3,
+      "reason": "Exercises each transport in both blocked states and validates the recorders with approved online controls. It leaves deferred work unchecked, and the C1 and C2 references add no test coverage."
+    }
+  }
+}

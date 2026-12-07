@@ -1,0 +1,31 @@
+{
+  "case": "B",
+  "key": {
+    "J": "deep/multi",
+    "K": "prototype",
+    "L": "deep/single",
+    "M": "short"
+  },
+  "response": {
+    "J": {
+      "count": 5,
+      "rank": 1,
+      "reason": "Identifies the value of the matched concurrent baseline, the risk of contention changing the ranking, the limits of adding cases, the need for repeated solo timings, and the need to preserve startup in the user's cold and warm mix. Its decision rule can select any arm. The simultaneous 95% threshold may leave small differences unresolved, and the Pareto claim adds little."
+    },
+    "K": {
+      "count": 6,
+      "rank": 2,
+      "reason": "Identifies the concurrent benchmark's scope, possible ranking reversals, the limits of more cases, unmeasured within-case repeatability, the need for isolated reruns, and the need to combine startup-inclusive distributions using the user's mix. The minimum improvement and extra quality, failure-rate, and tail-latency gates can block selection of the fastest arm."
+    },
+    "L": {
+      "count": 5,
+      "rank": 3,
+      "reason": "Identifies what the baseline measures, possible dispatch or contention effects, the limited benefit of more cases, the need for solo repeats, and the need to retain startup. Its rule only confirms the concurrent winner and requires it to win in every condition, which can miss the fastest arm over the user's actual mix."
+    },
+    "M": {
+      "count": 5,
+      "rank": 4,
+      "reason": "Identifies the benchmark's screening value, the risk of queue or compute contention, the limits of more cases, the need for solo measurements, and how startup can affect end-to-end medians. The 12-case sample, 10% margin, and 9-of-12 rule lack justification. The rule only checks the current winner and can reject the arm with the lowest median."
+    }
+  }
+}

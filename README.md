@@ -50,7 +50,7 @@ Vanilla proposed a newsletter test for borrowers who already had a relevant job.
 | `challenge` | Deep | A readiness decision, the evidence behind it, and what would change it. |
 | `unblock` | Quick | A reversible way forward and an observable decision threshold. |
 
-Choose `--quick` or `--deep` in any mode. The answer follows the language of your request. Deep review can run in one session. Independent review requires a host that provides genuine context isolation and permits delegation. [Skill entry point](skills/fork-the-premise/SKILL.md)
+Choose `--quick` or `--deep` in any mode. The answer follows the language of your request. When authorized and supported, deep mode uses three independent reviewers by default. A separate blind judge evaluates their shuffled, anonymous candidates. Include `--reviewers 4` in your deep request or ask for four reviewers in natural language to add a cross-domain perspective. Hosts without isolated handoffs use same-context deep review. [Independent review protocol](skills/fork-the-premise/references/independent-review.md)
 
 ```mermaid
 flowchart TD
@@ -61,6 +61,12 @@ flowchart TD
     search --> review
     review --> decision["Decision and test"]
 ```
+
+Examples to send to your agent:
+
+- Default deep review: `Use Fork the Premise to challenge the design in draft.md in deep mode.`
+- Broader idea search: `Use Fork the Premise in ideate deep --reviewers 4. Find different ways to get a first-time borrower to return.`
+- Critical design review: `Use Fork the Premise in challenge deep with four independent reviewers. Review the retry guarantees in draft.md.`
 
 ## Measured cost
 

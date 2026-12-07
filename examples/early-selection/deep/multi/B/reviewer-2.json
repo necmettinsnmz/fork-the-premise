@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "Concurrent execution can change the speed ranking. The load-bearing assumption is that the arm with the lowest median in a four-way run also has the lowest median when a user invokes one arm alone. Shared scheduling, queueing, or startup contention could affect arms unevenly and reverse their order.",
+        "impact": "REVISE before using this result to pick the fastest individual-user default. Within 14 days, maintainers could ship the concurrent winner and see higher median wait times on ordinary single-arm requests than users would have seen with another arm. This is a potential Tiger. A repeatable ranking reversal would make it a blocker.",
+        "evidence": "The brief specifies four concurrent arms, one run per case on one model, with startup included in wall time. Comparing all arms on the same cases and model controls those two sources of variation, and wall time captures startup users may experience. The brief leaves resource sharing and the user's cold-versus-warm request mix unspecified. No experiment was run.",
+        "test": "Keep the cases and model fixed. Repeat the concurrent baseline and run each arm alone in randomized, balanced order. Measure wall time including any startup the user would experience, and check cold and warm requests separately if both occur in normal use. Use TRIZ segmentation to test shared execution and single-user execution separately. Mark READY and retain the baseline for selection if its winner also wins in isolation and the paired 95% confidence interval for its median wall-time advantage over every alternative is entirely above zero in each relevant startup condition. If another arm clears that threshold against the baseline winner in isolation, select using isolated timings. If the intervals overlap zero, keep the fastest-default decision open."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 13.703,
+    "usage": {
+      "input_tokens": 20585,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 370,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "529b01497147262620adc68b1d563b6a443afeaa8737b88f062f8a312c2224a4"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "response": {
+    "mechanism": "REVISE. Keep both status assertions and add a check at the outbound boundary. The required statuses describe the caller-visible behavior in two explicit states. The load-bearing assumption is that returning either status means the helper stopped before contacting a remote service. The contradiction is that the helper needs remote access when permitted while both blocked states must prevent it. Apply TRIZ preliminary action by checking approval and offline mode before either transport can start.",
+    "impact": "Within 14 days of shipping, a regression could let the helper dispatch a private query over HTTP or pass it to a gh subprocess before returning the expected blocked status. The suite would pass while the query could reach a remote service. The missing outbound assertion is an Elephant in the draft. A single observed outbound attempt in either blocked state would make it a Tiger and block shipment.",
+    "evidence": "The brief specifies assertions for approval_required before approval and offline under --offline, and identifies HTTP and gh as possible transport paths. Those assertions directly check what the caller sees. They leave the order of the policy check and transport dispatch unverified. No experiment was run, so premature dispatch remains a hypothesis.",
+    "test": "At the normal helper entry point, use a synthetic private query and intercept HTTP sends and gh process launches before they occur. Exercise both transport paths before approval with offline mode off, and with --offline after approval to isolate the offline guard. Verify the expected status and zero HTTP send attempts and zero gh launches in every blocked case. As a positive control, confirm each configured path records an attempt when approved and online. Zero attempts across all blocked cases, with both positive controls passing, changes the verdict to READY within this scope. One blocked attempt keeps it at REVISE even if the returned status is correct."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 12.641,
+    "usage": {
+      "input_tokens": 19102,
+      "cached_input_tokens": 13952,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 375,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "3f8e3910d47da4577c9e06c153c1655eef9abf0f7908d6b7218056d8476a733f"
+  }
+}

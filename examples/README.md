@@ -19,9 +19,9 @@ The [cost table](../README.md#measured-cost) uses all 14 case and stance combina
 
 The [ten engineering fixtures](../eval/cases/pilot-designs.md) and two consumer cases produced 56 complete responses across four arms, including the paired stances above. The eight additional engineering fixtures ran with a neutral stance. Their [response files](runs/) share the names of the fixtures.
 
-All four arms located the failure mechanism on the five engineering cases intended to contain blockers. The controls produced more disagreement. Every arm asked for verification of destination ownership before allowing the CSV retry design. Quick also blocked on migration rollback and checkpoint recovery. Deep asked for key precedence before approving a reversible preference migration. The short baseline approved those two controls. These cases show where the benchmark needs clearer acceptance criteria and where deep review can introduce extra work. This pilot used authored fixtures. It provides no estimate of defect detection on historical PRs.
+All four arms located the failure mechanism on the five engineering cases intended to contain blockers. The controls produced more disagreement. On CSV retries, vanilla and deep asked how the caller verifies that the completed file belongs to the same request. The short baseline and quick focused on whether daily cleanup could delete a temporary file still in use. Quick also blocked on migration rollback and checkpoint recovery. Deep asked for key precedence before approving a reversible preference migration. The short baseline approved those two controls. These cases show where the benchmark needs clearer acceptance criteria and where deep review can introduce extra work. This pilot used authored fixtures. It provides no estimate of defect detection on historical PRs.
 
-To rerun an arm set, provide a fresh output filename.
+To rerun an arm set, provide a fresh output filename. For ideation, also pass the case domain, for example `--mode ideate --domain consumer` for the shift-worker case.
 
 ```console
 python eval/run.py eval/cases/duplicate-delivery.md --stance pro --model gpt-6.2-sol --output rerun.json
@@ -49,3 +49,7 @@ The draft acknowledges an event with zero provider acceptances when interrupted 
 **Decision threshold** — Switch to ready for this path only when both interruption tests produce one provider acceptance and an eventual acknowledgement. Verify provider deduplication across concurrent retries.
 
 </details>
+
+The [blind workflow comparison](blind-pilot/) evaluates two repository decisions with the expanded deep workflow, the personal prototype and the short prompt.
+
+The [four-task follow-up](early-selection/) compares one proposal per deep reviewer with up to three, keeping the cards fixed.

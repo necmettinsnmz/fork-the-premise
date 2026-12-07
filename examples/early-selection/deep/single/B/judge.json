@@ -1,0 +1,18 @@
+{
+  "response": {
+    "answer": "**REVISE. Use isolated timings to choose the fastest default.** Keep concurrent timings for the workload they measure.\n\n- **Concurrent baseline (utility/originality/verifiability: 2/1/5).** Observed in the brief: four arms run concurrently once per case on one model, with startup included in median wall time. This directly measures concurrent latency. Dispatch order or contention could change the ranking for solo requests (inferred). Whether either does is unknown. More cases improve precision under the same setup.\n- **Isolated comparison (5/3/4).** Both candidates use the same mechanism. Serial execution removes sibling-arm contention and directly tests the target workload. It requires reruns and startup matching. Both options are Pareto-efficient because the baseline is cheaper to verify.\n\n**Decision-changing test — unrun.** Repeat the same cases and model one arm at a time in randomized, balanced order, including startup under each user-relevant condition. Retain the concurrent winner only if paired, case-bootstrap 95% confidence intervals for every rival’s median wall time minus the winner’s median lie entirely above zero in each condition."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 8.765,
+    "usage": {
+      "input_tokens": 20846,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 251,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "d71f5f9639d20724c459d3c5dcc9bed3a89d6d329645a5a39a9be8e30101038d"
+  }
+}

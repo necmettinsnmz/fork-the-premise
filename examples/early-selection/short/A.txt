@@ -1,0 +1,7 @@
+Approve a four-week trial of paired reviews. The strongest assumption is that a short, representative task can reveal what a proposed mechanism adds. Card counts reward splitting one idea into several. Star ratings can reward polished explanations. Both can rise while the skill’s behavior stays the same.
+
+Spend 30 minutes a week on one proposal. Give both reviewers the same example, the current skill, and the proposed revision. Have each independently name the new trigger, action, or decision rule and identify an observable improvement on the example. Use the final five minutes to compare verdicts. If the submitter can’t supply a plausible case where behavior changes, defer the novelty claim. Blinding reviewers to authorship is optional.
+
+After four weeks, keep the process if reviewers independently agree on at least three of four verdicts and identify at least one concrete improvement. If agreement falls short, test disputed proposals on a second example. If they agree but find zero improvements, revise the submission prompt to require a before-and-after example.
+
+Experiment not run.

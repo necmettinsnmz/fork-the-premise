@@ -1,0 +1,30 @@
+{
+  "A": {
+    "mode": "ideate",
+    "successful_lenses": 4,
+    "failed_lenses": 0,
+    "judges": 1,
+    "candidates": 17
+  },
+  "B": {
+    "mode": "challenge",
+    "successful_lenses": 4,
+    "failed_lenses": 0,
+    "judges": 1,
+    "candidates": 16
+  },
+  "C": {
+    "mode": "ideate",
+    "successful_lenses": 4,
+    "failed_lenses": 0,
+    "judges": 1,
+    "candidates": 17
+  },
+  "D": {
+    "mode": "challenge",
+    "successful_lenses": 4,
+    "failed_lenses": 0,
+    "judges": 1,
+    "candidates": 15
+  }
+}

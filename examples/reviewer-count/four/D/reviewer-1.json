@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "REVISE. Keep the status assertions and add a check for outbound attempts at both transport boundaries. Apply TRIZ preliminary action by resolving approval and offline policy before dispatching HTTP or launching gh.",
+        "impact": "Tiger if confirmed. Within 14 days, a user could run a private search while approval is pending or with --offline. If the helper dispatches first and returns the expected status afterward, the private query could leave the machine while the regression check passes. Any outbound attempt in either blocked state is a ship blocker.",
+        "evidence": "The draft checks approval_required before approval and offline under --offline. Those assertions verify the caller-visible result, and the brief explicitly allows either HTTP or a gh subprocess. The load-bearing assumption is that the returned status guarantees neither transport was invoked. The brief supplies no evidence about dispatch order, and no experiment was run.",
+        "test": "Run the same synthetic private query in a disposable fixture across both transport paths, once with approval pending and once with --offline. Record every HTTP dispatch and gh launch, then assert the expected status and zero attempts in all four cases. Verify that each recorder detects one attempt when the same query is explicitly approved and online. Zero blocked attempts with both positive controls passing changes the verdict to READY for this check. Any blocked attempt keeps it at REVISE."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 10.203,
+    "usage": {
+      "input_tokens": 20582,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 301,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "784ba88f7fb246460304f10758058f38249888be1be4de32d32fedb9496921f3"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "response": {
+    "answer": "**REVISE before shipping.** Keep `approval_required` before approval and `offline` under `--offline`. **Observed:** The brief checks return values and permits HTTP or `gh`. **Inferred:** Either transport could start before the helper returns the expected status, potentially exposing the query while the test passes. **Unknown:** Whether the implementation actually dispatches in either blocked state.\n\nAll four candidates add the same mechanism: observe both dispatch boundaries. Gating before dispatch is an implementation fix if the test finds a violation. More status snapshots leave dispatch unobserved. Scores (utility/originality/verifiability): status-only 2/1/5, boundary checks plus statuses 5/2/5. The latter dominates by directly checking the privacy guarantee with a straightforward local test.\n\n**Unrun test:** Use a synthetic query and recording doubles for HTTP send and subprocess launch. Exercise each transport before approval and with approval plus `--offline`. Require the expected statuses and zero attempts at either boundary through queued-work completion. Approved online controls must trigger each recorder. Ship for this scope only if all cases and controls pass."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 9.984,
+    "usage": {
+      "input_tokens": 21401,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 245,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "e637db6c6b8a1004d5d0e93d768a5ed93c1522879215445877f94aec72f4cdba"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "case": "B",
+  "key": {
+    "J": "short",
+    "K": "deep/single",
+    "L": "prototype",
+    "M": "deep/multi"
+  },
+  "response": {
+    "J": {
+      "count": 4,
+      "rank": 3,
+      "reason": "Flags contention as a threat to the solo ranking, distinguishes user-visible startup from benchmark startup artifacts, explains why more cases leave the mismatch intact, and proposes a randomized solo rerun. The 12-case sample and 10%-on-9-of-12 adoption rule are unsupported and can reject the arm with the lowest median."
+    },
+    "K": {
+      "count": 4,
+      "rank": 4,
+      "reason": "Identifies dispatch order and contention as threats to the solo ranking, explains what more cases improve, proposes balanced solo timing, and retains startup under user-relevant conditions. Requiring the current winner to beat every rival in every condition can block a choice that is fastest for the user's overall workload. The proposed intervals also lack a joint confidence guarantee."
+    },
+    "L": {
+      "count": 6,
+      "rank": 1,
+      "reason": "Identifies the concurrency mismatch, the limits of adding cases, and the unmeasured within-case repeatability. Proposes randomized solo repeats, retains startup whenever users wait for it, and pools timings by the user's task and startup mix before computing medians. Minimum improvement, quality, failure, and tail-latency gates add requirements beyond choosing the fastest default by median."
+    },
+    "M": {
+      "count": 5,
+      "rank": 2,
+      "reason": "Limits the concurrent results to the workload measured, identifies contention as a threat to the solo ranking, explains why more cases leave that threat unresolved, calls for repeated balanced solo measurements, and matches user-visible startup conditions. Separate cold and warm results need a way to resolve split winners, and simultaneous 95% confidence can leave the choice open when differences are small."
+    }
+  }
+}

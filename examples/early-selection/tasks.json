@@ -1,0 +1,6 @@
+{
+  "A": "How can maintainers of this Agent Skill distinguish useful novel mechanisms from verbose repackaging with only two volunteer reviewers and 30 minutes per week? Already considered counting cards and star ratings.",
+  "B": "Review this actual evaluation design: 4 prompt arms run concurrently once per case on one model; medians of wall times include startup. Should maintainers use this to pick the fastest default for an individual user? Already considered more cases.",
+  "C": "Propose different ways to extend GitHub-only installed-skill smoke verification from Codex on Windows to other supported hosts. A maintainer can run one additional manual check per release. Separate proof of installation from proof of actual playbook use. Already considered adding more path checks.",
+  "D": "Review this proposed privacy regression check for private searches: assert the returned status is approval_required before approval and offline under --offline. The helper can use HTTP or a gh subprocess. Is checking those statuses enough to ship? Already considered more status snapshots."
+}

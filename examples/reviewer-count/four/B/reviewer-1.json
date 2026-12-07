@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "REVISE — shared-resource contention. The design compares four prompt arms on the same cases and model, using wall time that includes startup. Its load-bearing assumption is that the ranking from one concurrent run per arm and case carries over to the request conditions an individual user experiences. Apply TRIZ segmentation by measuring one arm at a time for the default decision and using concurrent runs to measure performance under contention.",
+        "impact": "Tiger for the decision. The mismatch between the measured workload and the intended use is explicit, while a ranking reversal remains unverified. Within 14 days, maintainers could ship an arm that benefited from startup overlap or favorable scheduling during concurrent runs, then give users slower responses under ordinary single-request conditions. The missing single-request comparison blocks the choice of a fastest default.",
+        "evidence": "The brief specifies four concurrent arms, one run per arm per case, one model, and medians that include startup. Matching cases and model makes the arms comparable under that workload. The brief leaves the user's startup-state mix and the degree of shared-resource contention unspecified. More cases under the same design would still leave the transfer assumption untested. No experiment was run.",
+        "test": "Reuse the existing cases and model. Run one arm at a time in randomized order with repeated timings, matching the startup conditions users experience and keeping startup in the wall-time measure. If the startup mix is unknown, test cold and warm requests separately. Change to READY for the original winner if it has the lowest median in every applicable startup condition and the lower bound of a paired 95% confidence interval for its median advantage over each rival exceeds zero. A reversal or an interval that reaches zero keeps the fastest-default decision at REVISE."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 12.031,
+    "usage": {
+      "input_tokens": 20582,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 406,
+      "reasoning_output_tokens": 25
+    },
+    "prompt_sha256": "af083c01d8609b95579a40d75a76da83a7851c1acc499aa41cb2bac875083089"
+  }
+}

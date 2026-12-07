@@ -1,0 +1,21 @@
+{
+  "response": {
+    "mechanism": "Use a counterfactual swap at the point where the proposal claims to change the outcome. Each submission supplies one concrete case and predicts what the proposed mechanism and its closest known alternative would each do. Reviewers substitute the alternative while holding the input and constraints fixed. A proposal clears the mechanism gate when the swap changes an observable outcome the maintainer cares about. If the outcome stays the same, group the proposal with the existing mechanism. If the distinction depends on an unsupported assumption, mark it unresolved.",
+    "impact": "Two volunteer reviewers can assess the causal difference in a short case instead of judging the whole write-up. This challenges the shared assumption behind counting cards and using star ratings that visible effort or perceived quality tracks mechanism value. The gate can miss mechanisms whose benefits emerge over repeated use, so a case may cover a short sequence of events when the claim depends on it.",
+    "evidence": "The supplied brief establishes the time budget and the two already-considered options. In the 14-day pre-mortem, the main failure was a submitter choosing a case where the proposed mechanism wins by construction. Let either reviewer change one plausible input before recording the verdict. The expected benefit remains hypothetical. No experiment was run, and novelty beyond the supplied alternatives remains unassessed.",
+    "test": "Run one 30-minute paper trial with six prepared submissions, three with an explicit outcome-changing mechanism and three verbose rewrites that preserve the baseline outcome. Both reviewers independently score all six using card count and star ratings, then apply the swap. Advance the swap only if both reviewers correctly classify at least five of six, accept at most one rewrite each, and the swap improves the lower reviewer accuracy by at least one case over the better of the two baselines. Retain the better baseline if it matches the swap's accuracy and rewrite acceptance in less time. Treat a pass as grounds for a second trial with real submissions."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 13.297,
+    "usage": {
+      "input_tokens": 20978,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 437,
+      "reasoning_output_tokens": 30
+    },
+    "prompt_sha256": "cfba7ab638dd98818ec77d756e5c4b557e6018f84e2bd869d19ade292f88034b"
+  }
+}

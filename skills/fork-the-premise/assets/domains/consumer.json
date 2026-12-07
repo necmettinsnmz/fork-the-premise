@@ -12,7 +12,16 @@
   "mechanisms": [
     "Library hold: notify someone when a desired opportunity becomes available instead of asking them to check again.",
     "Relay: make one participant's completed work the next participant's starting point.",
-    "Tasting flight: let users try distinct small outcomes before asking them to commit to one."
+    "Tasting flight: let users try distinct small outcomes before asking them to commit to one.",
+    "Commitment device: let a person reserve a future moment while motivated, with an easy way to cancel.",
+    "Shared threshold: unlock a group activity only when enough nearby participants independently opt in.",
+    "Repair clinic: let a newcomer bring a real unfinished task and leave with a working result after one guided attempt.",
+    "Borrow before buying: give temporary access to the full experience and observe what people choose to keep.",
+    "Social proof by demonstration: show a peer completing the same job in context and offer the smallest step to copy it.",
+    "Reciprocal exchange: match complementary needs so each participant can supply what the other lacks.",
+    "Bundled trip: attach a useful action to an existing visit to remove the cost of making a separate journey.",
+    "Progressive rehearsal: practice a difficult action on a reversible example before doing it on something valuable.",
+    "Portable cue: place the next action at the physical location where it becomes possible, even without a phone."
   ],
   "example_probe": "Observe five target users complete the first useful task unaided. Revisit onboarding if fewer than four get there within two minutes."
 }

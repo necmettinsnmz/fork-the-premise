@@ -1,0 +1,31 @@
+{
+  "case": "C",
+  "key": {
+    "J": "deep/single",
+    "K": "prototype",
+    "L": "deep/multi",
+    "M": "short"
+  },
+  "response": {
+    "J": {
+      "count": 1,
+      "rank": 3,
+      "reason": "A fresh-session challenge checks for an exact receipt derived from a check-time input, with the expected value withheld. That gives the single manual check a clear pass condition. Rotation allocates coverage, and discovery and path checks establish installation evidence. Independent release identification remains unresolved."
+    },
+    "K": {
+      "count": 3,
+      "rank": 1,
+      "reason": "An exact revision-specific response, a recorded recovery sequence, and a version crossover test three distinct behaviors. The skill-absent control strengthens attribution for the response probe. Recovery and crossover are only sketched, and crossover requires two revision runs within the manual check."
+    },
+    "L": {
+      "count": 2,
+      "rank": 2,
+      "reason": "A paired-revision crossover checks whether identical prompts produce the behavior specified by each installed revision. Workflow traces and artifacts provide a second mechanism, though trace availability and attribution remain uncertain. CI reuses the crossover and depends on normal host invocation being available."
+    },
+    "M": {
+      "count": 1,
+      "rank": 4,
+      "reason": "A playbook-only fixture checks for an expected output or artifact after invocation, with host discovery recorded separately. The pass condition is less specific than J's exact receipt, and the proposal gives no control for coincidental success. Risk-based host selection and packaging automation add no playbook-use mechanism."
+    }
+  }
+}

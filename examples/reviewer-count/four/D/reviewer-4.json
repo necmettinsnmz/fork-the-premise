@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "REVISE. Keep the status assertions and add an outbound-attempt check at both dispatch boundaries. Borrow the aviation practice of verifying that the controlled equipment is actually in a safe state independently of its cockpit indication. Apply TRIZ segmentation by checking the user-facing status and transport activity separately.",
+        "impact": "Tiger if either blocked path attempts remote dispatch. Within 14 days, a user could run a private search before approval or with --offline, the helper could send it via HTTP or launch gh before applying the gate, and the final status could still pass the regression check. An attempt alone would violate the gate. Disclosure would depend on what the transport sent and whether it reached a destination.",
+        "evidence": "The proposed assertions verify the expected caller-visible outcomes in two explicit blocked states. The brief also identifies two possible transports. The load-bearing assumption is that the returned status proves dispatch never started. The supplied brief gives no evidence about that ordering or about interception coverage. The potential failure is unverified.",
+        "test": "Use a synthetic private query with an HTTP test double and a gh launcher stub that record attempts without reaching a remote service. Exercise both transport selections in each blocked state and count through helper completion, including any queued work. Require the expected status and zero attempts across both boundaries in all four cases. Use approved online runs as positive controls and require at least one recorded attempt through each selected transport. Any blocked-state attempt or silent positive control keeps the verdict at REVISE. Passing every check changes it to READY for the reviewed scope. This is a proposed probe. No experiment was run."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 11.187,
+    "usage": {
+      "input_tokens": 20588,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 354,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "7c9a05a182db63e631d58c23beadb4199fd37a1ecc864e6166b2674932dafb87"
+  }
+}

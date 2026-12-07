@@ -1,0 +1,31 @@
+{
+  "case": "C",
+  "key": {
+    "J": "../early-selection/short",
+    "K": "../early-selection/prototype",
+    "L": "four",
+    "M": "../early-selection/deep/multi"
+  },
+  "response": {
+    "J": {
+      "count": 1,
+      "rank": 4,
+      "reason": "A fixture whose expected action appears only in the playbook provides observable output or an artifact. Host selection and packaging automation add no distinct use check. The fixture has no control for coincidental success."
+    },
+    "K": {
+      "count": 3,
+      "rank": 1,
+      "reason": "A revision-specific response, a recorded recovery sequence, and a version crossover provide distinct use checks. The response probe fits the single manual slot and includes a safeguard against passing without the skill. The recovery test gives no concrete pass condition."
+    },
+    "L": {
+      "count": 3,
+      "rank": 2,
+      "reason": "A blinded multi-case probe, a revision swap, and execution traces that show playbook steps qualify. The four predeclared outputs make the primary check measurable. Swaps require two installs, traces depend on host support, and contributor receipts specify no distinct use check."
+    },
+    "M": {
+      "count": 3,
+      "rank": 3,
+      "reason": "A behavioral canary, a paired-revision comparison, and workflow traces with artifacts qualify. CI would run an existing check through a different channel, and normal host invocation from CI is unverified. The paired test gives strong revision attribution but requires two installs and fresh sessions in the manual slot."
+    }
+  }
+}

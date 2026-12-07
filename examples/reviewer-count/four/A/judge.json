@@ -1,0 +1,18 @@
+{
+  "response": {
+    "answer": "**Use C6’s paired replay, with C5’s plain-language baseline.** Keep the closest existing rule as the baseline. Match wording and length so clearer prose alone cannot earn a new mechanism card.\n\nObserved from the brief: two volunteers share 30 minutes weekly, and counts and stars were already considered. Their triage value is unknown. Scores below are inferred (utility/originality/verifiability, each out of 5).\n\n- **C2/C4/C5/C6 — paired decision comparisons (5/3/5).** C4’s rule swap and routine control better isolate the mechanism, but preparation consumes 12 minutes. C6 has both reviewers assess both rules on an archived brief.\n- **C3 — real-use receipts (4/4/3).** Adds field evidence, with uncertain availability and attribution. Both groups are Pareto-frontier options. C1 only benchmarks existing signals.\n\n**Unrun test:** Use one archived failure, ten minutes per reviewer and ten to reconcile. Advance only if both independently identify the same changed action and it meets a predeclared constraint the baseline misses. If the plain-language baseline also passes, merge the wording and drop the mechanism claim."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 9.906,
+    "usage": {
+      "input_tokens": 21778,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 264,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "f74ddc7402f517208a7b84c2fd6ea6ebe27ea650979c2a337fcbb3a7013d84f4"
+  }
+}

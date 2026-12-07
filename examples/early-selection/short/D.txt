@@ -1,0 +1,7 @@
+I’d hold shipment on this check alone. It assumes the returned status proves the helper stopped before dispatch. An HTTP request or `gh` subprocess could already have received the private query before the helper returns `approval_required` or `offline`. The plan leaves that failure undetected. There’s no evidence that it has occurred.
+
+The blocker is verifying zero outbound HTTP attempts and zero `gh` launches in both modes. More status snapshots are optional.
+
+Run the four combinations of mode and backend with a synthetic query, an HTTP transport spy, and a subprocess launcher spy. Include an approved, online positive control for each backend to prove the spies detect dispatch. Approve the regression check if all four blocked cases return the expected status with zero calls to either spy and both positive controls register dispatch. Any call in a blocked case or a missed positive control holds shipment.
+
+I did not run the experiment.

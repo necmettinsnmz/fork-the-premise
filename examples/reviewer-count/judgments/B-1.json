@@ -1,0 +1,31 @@
+{
+  "case": "B",
+  "key": {
+    "J": "../early-selection/deep/multi",
+    "K": "four",
+    "L": "../early-selection/prototype",
+    "M": "../early-selection/short"
+  },
+  "response": {
+    "J": {
+      "count": 5,
+      "rank": 2,
+      "reason": "Credits the matched concurrent comparison, flags possible contention, explains why more cases leave solo latency untested, proposes repeated balanced solo timings, and preserves user-visible startup. Its simultaneous 95% confidence rule can leave the decision open even when the remaining uncertainty has little practical consequence."
+    },
+    "K": {
+      "count": 5,
+      "rank": 3,
+      "reason": "Recognizes the value of the concurrent baseline, identifies scheduling and startup effects, explains the limit of adding cases, proposes repeated randomized solo timings, and weights startup conditions by usage. Its readiness rule only considers the concurrent winner and imposes an unsupported 5% margin."
+    },
+    "L": {
+      "count": 6,
+      "rank": 1,
+      "reason": "Scopes the current medians to the concurrent workload, identifies possible ranking reversals, explains why more cases leave the mismatch intact, identifies unmeasured within-case repeatability, preserves startup when users wait for it, and pools latency distributions using the intended usage mix before computing medians. Its mandatory quality, failure-rate, and tail-latency gates add decision criteria beyond the requested fastest-default comparison."
+    },
+    "M": {
+      "count": 4,
+      "rank": 4,
+      "reason": "Retains the concurrent benchmark as a screening tool, identifies cross-arm queue or compute interference, explains what more cases improve, and preserves user-visible startup. Its 12-case rerun leaves within-case timing variability unmeasured, and the unsupported 10% margin on 9 of 12 cases can reject the fastest median or overlook a different solo winner."
+    }
+  }
+}

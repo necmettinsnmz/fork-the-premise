@@ -23,7 +23,7 @@ REVIEW_REQUEST = (
 )
 
 
-def instructions(condition, mode):
+def instructions(condition, mode, domain):
     if condition == "vanilla":
         return ""
     if condition == "baseline":
@@ -32,17 +32,17 @@ def instructions(condition, mode):
     if condition == "deep":
         paths += ["references/rubric.md", "references/techniques.md"]
     if mode == "ideate":
-        paths += ["assets/domains/consumer.json"]
+        paths += [f"assets/domains/{domain}.json"]
     content = "\n\n".join((SKILL / name).read_text(encoding="utf-8") for name in paths)
     return f"Apply the following skill in {mode} mode at {condition} depth. Honor --offline.\n\n{content}"
 
 
-def sample(executable, model, condition, mode, case):
+def sample(executable, model, condition, mode, domain, case):
     prompt = (
         "Answer the case directly in English. Work from the supplied material. "
         "Use no tools or external network access. No experiment has been run. "
         "Use English for every heading and keep the answer focused on the requested deliverable.\n\n"
-        f"{instructions(condition, mode)}\n\n--- CASE ---\n\n{case}"
+        f"{instructions(condition, mode, domain)}\n\n--- CASE ---\n\n{case}"
     )
     command = [
         executable, "exec", "--json", "--ephemeral", "--ignore-user-config",
@@ -73,12 +73,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", type=Path)
     parser.add_argument("--mode", choices=("challenge", "ideate", "unblock"), default="challenge")
+    parser.add_argument("--domain", choices=("consumer", "engineering"), help="Required for ideate cases")
     parser.add_argument("--model", required=True)
     parser.add_argument("--stance", choices=STANCES, default="neutral")
     parser.add_argument("--conditions", nargs="+", default=["vanilla", "baseline", "quick", "deep"],
                         choices=("vanilla", "baseline", *sorted(MODES)))
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    if args.mode == "ideate" and args.domain is None:
+        parser.error("--mode ideate requires --domain engineering or --domain consumer")
     executable = shutil.which("codex")
     if not executable:
         parser.error("Codex CLI is required for live evaluation")
@@ -90,11 +93,11 @@ def main():
         case = f"{stance}\n\n{case}"
     version = subprocess.check_output([executable, "--version"], encoding="utf-8").strip()
     with ThreadPoolExecutor(max_workers=len(args.conditions)) as executor:
-        futures = [executor.submit(sample, executable, args.model, condition, args.mode, case)
+        futures = [executor.submit(sample, executable, args.model, condition, args.mode, args.domain, case)
                    for condition in args.conditions]
         runs = [future.result() for future in futures]
     with args.output.open("x", encoding="utf-8") as output:
-        json.dump({"case": args.case.name, "mode": args.mode, "stance": args.stance,
+        json.dump({"case": args.case.name, "mode": args.mode, "stance": args.stance, "domain": args.domain,
                    "model": args.model, "cli": version, "reasoning_effort": "low", "runs": runs},
                   output, indent=2, ensure_ascii=False)
         output.write("\n")

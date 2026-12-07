@@ -1,0 +1,5 @@
+Rotate one manual smoke check per release across accessible supported hosts. Use C2’s rotation and C4’s paired GitHub revisions. Record host discovery of each pinned revision as installation evidence. Give fresh sessions identical prompts and require each output to follow its revision’s distinct instruction. Keep the existing Windows smoke check and use path checks to diagnose file placement.
+
+**Observed in the brief:** One additional manual check is available. **Inferred scores** (utility/originality/verifiability): Rotating canary 4/3/5, with direct evidence for one host per release. C1 uses the same canary in CI and conditionally scores 5/3/4 for broader coverage with more setup. Both are Pareto options. Normal host invocation from CI is **unknown**. C3 scores 3/3/3: traces and artifacts cover a real workflow but depend on trace availability and leave independent behavior plausible.
+
+**Unrun decision test:** Run C1 on one additional host. If CI discovers both pinned installs through the normal host workflow and each output follows only its assigned revision without intervention, adopt CI there.

@@ -1,0 +1,7 @@
+Keep the GitHub-only Codex on Windows baseline. Add one rotating check per release on another supported host. Record installation and playbook use separately. Rotation gives each host evidence for the release tested.
+
+C1 and C2 share the same mechanism: host discovery plus a fresh-session behavioral probe. Choose C2’s exact receipt because an ordinary response is less likely to match a private expected value. The receipt demonstrates use of the challenged instruction. Path checks remain useful for diagnosing installation failures.
+
+Inferred scores (utility/originality/verifiability): path checks **2/1/5**, easy placement checks. C1 **4/2/3**, behavioral coverage with an ambiguous signal. C2 **5/2/4**, same mechanism with exact scoring and fixture setup. C2 dominates C1. C2 and path checks form the frontier. The brief establishes the one-check budget. Host support for release identification remains unknown.
+
+**Unrun decision test:** In one clean-profile check, require host recognition, independent release verification, and the exact first-invocation receipt for a check-time input, with the expected value withheld. If discovery passes but the receipt fails, withhold playbook-use credit and reconsider the probe.

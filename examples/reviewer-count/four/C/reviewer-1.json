@@ -1,0 +1,31 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "Rotate the single manual smoke check across supported hosts beyond Codex on Windows. Each release, the maintainer picks the least recently verified host they can access, installs the release candidate from GitHub in a clean profile, and records the host and release ref. Verify installation through the host’s skill discovery surface. In a fresh session, give the host a task that omits a distinctive requirement from the installed playbook and check whether the output follows it.",
+        "impact": "The maintainer gets direct evidence of installation and playbook use on one additional host per release. A host-by-release record makes the age of each result visible. Coverage depends on access to the hosts and the release cadence.",
+        "evidence": "The one-check budget favors rotating a complete workflow. The already-considered path checks can confirm file placement. Host discovery adds evidence that the host recognizes the installation, and task output probes whether the playbook affects behavior. This proposal is untested.",
+        "test": "On one additional host, run one smoke check with a clean-profile control and an installed run in separate fresh sessions. Pass only if the host lists the skill after installation, the installed run satisfies one predeclared playbook requirement, and the control omits it. If both runs satisfy the requirement, the task fails as a probe of playbook use."
+      },
+      {
+        "mechanism": "Use a GitHub Actions job to verify playbook use on any supported host that exposes a scriptable entry point. Pin the release candidate ref and run two fresh profiles with identical prompts. Each profile installs the skill from GitHub, with one using a test revision that changes a harmless required output field. Record host discovery and task output separately. Reserve the single manual check for a host whose real workflow cannot be scripted.",
+        "impact": "Maintainers could get per-release coverage on scriptable hosts while spending the manual check on an interactive host. Swapping one playbook instruction tests whether the output follows the installed revision. The coverage only applies to hosts where automation can exercise the normal discovery and invocation path.",
+        "evidence": "The paired run changes playbook content while holding the task prompt fixed. This addresses a gap in additional path checks, which would pass even if output were insensitive to the installed playbook. The brief does not establish that any additional host supports this workflow, and no experiment was run.",
+        "test": "Try one GitHub Actions job on one additional host. Pass only if both clean profiles discover their respective GitHub installs, each response emits only the value required by its own revision, and the job completes without manual intervention. If both responses emit the same value, the job has failed to demonstrate revision-specific use."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 18.313,
+    "usage": {
+      "input_tokens": 21041,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 650,
+      "reasoning_output_tokens": 68
+    },
+    "prompt_sha256": "33136a04f8a00c22f2259cca0631ccfa24f4f60df9548a38e231f4290d2c0b74"
+  }
+}

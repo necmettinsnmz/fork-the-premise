@@ -1,0 +1,7 @@
+**REVISE before shipping.** C1 and C2 propose the same mechanism. Keep both status assertions and add assertions at the HTTP send and `gh` launch boundaries.
+
+**Baseline** (utility 2/5, originality 1/5, verifiability 5/5) checks caller-visible behavior with simple assertions. More status snapshots use the same mechanism. **Combined check** (5/5, 3/5, 4/5) directly tests for outbound attempts and requires instrumenting both transports. Both are Pareto-optimal because the baseline is easier to verify.
+
+**Observed in the brief:** Both statuses are specified, and either transport can be used. **Inferred:** Dispatch could precede the expected status, exposing the private query while the test passes. **Unknown:** Actual dispatch order.
+
+**Test (unrun).** For each transport, submit a synthetic private query before approval while online, then after approval with `--offline`. Require `approval_required` and `offline`, respectively, with zero HTTP sends and zero `gh` launches. Confirm each approved-online control records an attempt on its selected transport. Passing makes this check READY. Any blocked attempt prevents shipment.

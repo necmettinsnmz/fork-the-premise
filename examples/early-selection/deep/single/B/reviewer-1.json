@@ -1,0 +1,21 @@
+{
+  "response": {
+    "mechanism": "REVISE. The four-arm design gives maintainers a matched comparison on the same cases and model. Including startup is appropriate when it reflects what an individual user waits for. The load-bearing assumption is that running four arms concurrently preserves their latency ranking when each runs alone. Apply TRIZ separation in time by measuring the arms serially in randomized order under the startup conditions users actually encounter.",
+    "impact": "Elephant. The design leaves the target workload untested. Within 14 days, maintainers could ship the concurrent winner and give individual users a slower default if shared startup or resource contention delayed a faster arm during evaluation. A tie or reversal under isolated runs would block the fastest-default decision.",
+    "evidence": "The brief specifies four concurrent arms, one run per arm per case, one model, and medians that include startup. More cases can stabilize the median for that setup while leaving the transfer assumption untested. No experiment was run, so contention and a ranking reversal remain hypotheses.",
+    "test": "Repeat all four arms serially on the same cases and model, randomize arm order within each case, and hold startup conditions consistent within each comparison. If users encounter both cold and warm starts, test each separately. Change the verdict to READY for the current candidate only if it has the lowest isolated median wall time in every applicable startup condition and the 95% paired bootstrap interval for its median advantage over each rival lies entirely above zero. A tie, reversal, or interval reaching zero leaves the verdict at REVISE."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 11.547,
+    "usage": {
+      "input_tokens": 20532,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 328,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "057daf6e072b86c6e37bcaf7d3809ce4a3aebfff73cd16099f6d1a297b59f83f"
+  }
+}

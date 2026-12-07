@@ -1,0 +1,31 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "Rotate a blinded challenge across supported hosts. Borrow challenge–response from authentication. In the one extra manual session, record whether the host recognizes the installed skill, then submit a fresh task that omits the skill name and the expected behavior. Make a task-specific choice in that release’s playbook the observable evidence of use. Keep the existing Codex on Windows smoke check and rotate the extra slot across supported hosts.",
+        "impact": "A maintainer can distinguish a skill the host recognizes from one it applies to a realistic task. More path checks can confirm where files landed. The challenge tests whether the playbook changes the result. Rotation gives direct evidence for one additional host per release.",
+        "evidence": "The brief establishes the one-check budget and identifies path checks as an already-considered option. This proposal depends on the selected host exposing a way to confirm skill recognition and the playbook containing a choice unlikely to arise from the task prompt alone. Neither condition has been verified, and no experiment was run.",
+        "test": "Dry-run the workflow on one additional host. Require two separately recorded results in the same session: host-native recognition of the installed skill and a task output that applies one predeclared, playbook-specific decision to the fresh input. Score recognition and use independently. Reject the probe if it takes more than one manual session or if the expected decision can be inferred from the task prompt alone."
+      },
+      {
+        "mechanism": "Collect release-matched receipts from routine host use. Borrow distributed reporting from field surveillance. Contributors already using supported hosts attach two observations to a GitHub release issue: host-native evidence that the skill is recognized and a redacted artifact from ordinary work showing how a specific playbook rule affected the result. The maintainer spends the one extra manual check reviewing the receipt set.",
+        "impact": "Maintainers could gather evidence from several hosts in one release without running each host themselves. Coverage depends on contributors doing relevant work on the candidate version. An ordinary work artifact is less controlled than a blinded challenge, so count it only when it shows an applied rule that can be checked against the playbook.",
+        "evidence": "The existing GitHub workflow gives the receipts a proposed home. The brief provides no evidence that contributors are available across hosts, use the release candidate in ordinary work, or can share suitable artifacts. No experiment was run.",
+        "test": "Pilot the receipt format for one release. Require one complete receipt from each of at least two distinct supported hosts beyond Codex on Windows. Each receipt must identify the release and host version, include evidence of skill recognition, and show a concrete playbook rule applied to the work. The proposal misses its coverage threshold if fewer than two hosts qualify or if validating the receipts requires more than one maintainer review session."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 20.61,
+    "usage": {
+      "input_tokens": 21043,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 732,
+      "reasoning_output_tokens": 132
+    },
+    "prompt_sha256": "9ceb1b35781a6b56168a98b8f4026c82b276a6fbf7dfa4dbe1c36e49963d0629"
+  }
+}

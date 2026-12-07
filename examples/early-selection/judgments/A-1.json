@@ -1,0 +1,31 @@
+{
+  "case": "A",
+  "key": {
+    "J": "deep/single",
+    "K": "short",
+    "L": "prototype",
+    "M": "deep/multi"
+  },
+  "response": {
+    "J": {
+      "count": 1,
+      "rank": 4,
+      "reason": "The counterfactual swap tests whether the proposal changes behavior usefully compared with the closest existing mechanism. The input variation checks the same claim. Having both reviewers assess six cases and compare against stars strains the 30-minute budget."
+    },
+    "K": {
+      "count": 1,
+      "rank": 3,
+      "reason": "Independent before-and-after judgments on one shared example fit the weekly budget and require an observable improvement. Agreement can still reflect a weak or cherry-picked example, and the second example is reserved for disputes."
+    },
+    "L": {
+      "count": 2,
+      "rank": 1,
+      "reason": "Comparison with the closest alternative tests for a distinct benefit, and disabling the claimed mechanism tests whether it caused that benefit. The two 15-minute roles bound the review, though the method depends on a runnable case and a clean way to disable the mechanism."
+    },
+    "M": {
+      "count": 2,
+      "rank": 2,
+      "reason": "Paired replay tests for a useful action the existing card misses, and real-use receipts add evidence from practice. The replay has a concrete 30-minute workflow, while receipts depend on opportunities for use and lack a clear standard for attributing the benefit."
+    }
+  }
+}

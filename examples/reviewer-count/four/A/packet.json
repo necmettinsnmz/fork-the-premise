@@ -1,0 +1,44 @@
+[
+  {
+    "id": "C1",
+    "mechanism": "Keep card count and star ratings as a prospective baseline. Record each signal's pick before reviewers see the decision comparison or usage receipt. Allow each signal to earn its place independently.",
+    "impact": "If either signal consistently prioritizes useful proposals, maintainers can keep using it to decide what gets scarce review time. Its value depends on how often it agrees with stronger evidence when there is a real choice.",
+    "evidence": "Both signals were already considered. Their predictive value is unknown because no comparison was run.",
+    "test": "Use up to 10 remaining combined reviewer-minutes per week to record picks and adjudicate results. For each signal, track the first five cases where it favors a different proposal from the decision comparison or receipt. On a fresh scenario or a second real-use receipt, retain that signal for triage if its pick shows the more useful decision in at least four of five cases. Require reviewer agreement and leave tied outcomes unresolved."
+  },
+  {
+    "id": "C2",
+    "mechanism": "Blind decision comparison. Give one reviewer the proposed mechanism and the other the closest existing card, with labels hidden and equal space for both. Have them independently choose an action for the same maintainer scenario. Then reveal both versions and check whether the proposed mechanism explains a useful difference in what they would do.",
+    "impact": "Maintainers can spot proposals that change a decision, such as when to intervene or which signal to trust. The comparison uses reviewer time immediately and depends on choosing a representative scenario.",
+    "evidence": "This is an untested hypothesis. Counting cards measures volume, and star ratings capture reviewer preference. The comparison directly observes whether the proposed rule changes a decision in the scenario. Public novelty remains unassessed.",
+    "test": "Spend up to 10 of the 30 combined reviewer-minutes each week on one comparison. Recheck any apparent improvement the following week on a fresh scenario with reviewer assignments swapped. Advance a proposal only if it produces a feasible action that better meets a constraint specified in advance in both scenarios, with both reviewers agreeing after the reveal."
+  },
+  {
+    "id": "C3",
+    "mechanism": "Require a receipt from real use. Ask submitters to attach a short excerpt from an existing task showing the decision they faced, what they did because of the proposed mechanism, and the observable result. Reviewers check whether the closest existing card would already have prompted the same action.",
+    "impact": "Maintainers get evidence from work someone already did, and reviewers can spend their time checking the causal claim. The method favors mechanisms with an immediate opportunity for use and may miss ideas for rare situations.",
+    "evidence": "No usage receipts were supplied. A receipt could establish one instance of use and a plausible contribution to the outcome. Repeatability and public novelty would remain uncertain.",
+    "test": "For 14 days, invite receipts on incoming proposals and cap review at 10 combined reviewer-minutes per week. Keep the receipt requirement only if at least two proposals yield checkable receipts and at least one identifies a beneficial action that both reviewers agree the closest existing card would not have prompted. Treat zero submissions as inconclusive about usefulness."
+  },
+  {
+    "id": "C4",
+    "mechanism": "Borrow mutation testing from software QA. For each proposed mechanism, make a second version that preserves the card’s wording and structure as much as possible while replacing its operative rule with the closest rule already in the skill. Choose a case where the two rules should produce different decisions and a routine case where both should work. Give the two volunteer maintainers shuffled outputs and ask them to score each against a criterion fixed before they see the outputs.",
+    "impact": "The maintainers can decide whether a proposed rule merits its own card. Card counts reward splitting ideas, and star ratings measure overall preference. Replacing just the operative rule tests whether the mechanism itself changes a decision that matters. The simple baseline is a side-by-side reading of the proposal and its closest existing card. This probe adds an observable check when that comparison leaves the distinction unclear.",
+    "evidence": "The brief supplies two reviewers, 30 minutes per week, and two previously considered approaches. No experiment was run. A passing result would support a useful distinction from the selected existing rule on the chosen cases. Usefulness across other cases and public novelty would remain unassessed.",
+    "test": "Try one proposal within 30 combined volunteer minutes. Spend 12 minutes preparing the two versions and collecting one output per version on each case under identical settings. Spend six minutes per reviewer on independent scoring and six minutes reconciling. Advance the proposal only if both reviewers independently judge that the intact version meets the predeclared criterion on the distinguishing case, the replacement misses it, and both versions pass the routine case. Otherwise defer the proposal. After two weeks, check whether case preparation fit the budget and whether the distinguishing cases came from real maintainer decisions. If preparation repeatedly exceeds 12 minutes or neither case reflects an actual decision, the workflow has failed its feasibility check."
+  },
+  {
+    "id": "C5",
+    "mechanism": "Give each proposal a one-line causal claim: under a named condition, it changes a specific decision or state, which produces an observable result. Use the simplest existing mechanism as the baseline. Spend the 30 weekly reviewer-minutes on one proposal: 5 minutes to write the claim, 5 minutes to choose an ordinary failure case and record both predictions, then 10 minutes per reviewer to independently score anonymized baseline and candidate outputs against the same pass condition.",
+    "impact": "Maintainers get a reason to keep, merge, or defer a proposal. Card counts measure volume and star ratings can reward presentation. A case with different predicted outcomes gives reviewers a way to judge whether the mechanism changes something they care about.",
+    "evidence": "The strongest counterexample is a polished rewrite that makes an existing fallback easier to follow. It could beat the baseline in practice while using the same mechanism. A plain-language rewrite of the baseline, preserving its trigger, decision, and effect, controls for that possibility. The supplied brief contains no experimental results.",
+    "test": "Start with a stable event replayed across a worker restart after the outcome was recorded but before acknowledgment. If the proposal claims to change recovery behavior, require exactly one recorded outcome and an acknowledged queue message. Advance it as a mechanism candidate only if both reviewers independently agree that the candidate passes, the plain-language baseline fails, and the predicted decision difference explains the result. If both versions pass, defer the mechanism claim. If the proposed distinction depends on runtime behavior that the review cannot observe, record it as unresolved."
+  },
+  {
+    "id": "C6",
+    "mechanism": "Use a paired replay on one proposal per week. Each volunteer gets the same archived brief, the closest existing skill instruction, and the proposed instruction stripped of its name and rationale. Each spends up to ten minutes independently sketching the response each instruction would produce. They spend the remaining ten minutes comparing which action, decision, or check changed and what concrete failure that change would address.",
+    "impact": "Maintainers get a keep-or-defer decision within the 30-minute weekly slot. The replay tests whether the proposal changes what the skill would do on a real brief. Card counts measure inventory, and star ratings summarize preference. The tradeoff is throughput and coverage: one brief can miss a mechanism that only matters under a specific constraint.",
+    "evidence": "The two-volunteer limit favors reusing an archived brief and comparing directly against an existing instruction. No experiment was run. Reviewer agreement would support a distinction within the current skill on that brief. Broader novelty and downstream usefulness remain unverified.",
+    "test": "In one weekly slot, use a brief with a concrete failure agreed in advance. Keep the proposal only if both volunteers independently identify the same changed action, decision, or check and can point to how it addresses the failure in the proposed sketch while the baseline sketch leaves it open. Defer on disagreement or if the review exceeds 30 minutes."
+  }
+]

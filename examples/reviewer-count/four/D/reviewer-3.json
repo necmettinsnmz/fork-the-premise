@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "REVISE. Keep the status assertions and add a check at the outbound boundary. The draft covers both required caller-visible states: approval_required before approval and offline under --offline. Its load-bearing assumption is that those statuses prove the private query stayed local. TRIZ preliminary action resolves the contradiction between reporting the right state and enforcing it: evaluate the privacy gate before either transport can start.",
+        "impact": "Within 14 days, an ordinary private search could start an HTTP request or launch gh with the query before the helper evaluates the gate. The caller could still receive the expected status while the query crosses the privacy boundary. Tiger if the probe observes any prohibited dispatch. Until then, this is a gap in the regression check, with disclosure unverified.",
+        "evidence": "The brief names two possible transports and asserts only the returned statuses. A helper that dispatches first and returns the expected status afterward would pass both assertions. The brief supplies no implementation evidence about the ordering.",
+        "test": "In a disposable fixture, use a synthetic private query and record HTTP send attempts and gh launches from invocation until queued work has drained. Exercise each transport selection with approval absent and with --offline after approval. Confirm the recorder detects the expected dispatch in an approved online control for each transport. Any HTTP send attempt or gh launch attributable to the search in a blocked case keeps the verdict at REVISE. Zero in every blocked case, with both controls observed and the expected statuses returned, changes it to READY for this regression check. The probe was not run."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 12.641,
+    "usage": {
+      "input_tokens": 20589,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 342,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "7ec897fb5165aee84073459fcb934d161cab44a943dd3f9c3e84e33dc1a0ce47"
+  }
+}

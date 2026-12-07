@@ -1,0 +1,31 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "Run a behavioral challenge on one rotating supported host per release. Use that host’s normal skill invocation and a fresh fixture with two plausible outputs. The installed playbook supplies the rule for choosing between them. Record installation separately using the host’s installed-skill status or installer receipt for the release revision.",
+        "impact": "A maintainer gets separate results for installation and observable playbook use from one manual smoke run. A passing result covers the sampled host and revision. The rotation spreads coverage across releases.",
+        "evidence": "The existing smoke check covers Codex on Windows, and additional path checks were already considered. The strongest counterexample is an ordinary response that matches the expected result because the task prompt or repository context gives away the rule. A fresh fixture and a rule available only through the playbook make that explanation less plausible. No experiment was run, so the false-pass rate is unknown.",
+        "test": "In one manual invocation, give the host four fresh cases whose expected choices are established in advance. Keep the rule and expected choices out of the prompt and ordinary workspace context. Mark installation as passed only if its separate evidence identifies the target revision. Mark playbook use as passed only at 4 of 4 correct choices. If the ordinary context reveals the rule, mark the use result inconclusive."
+      },
+      {
+        "mechanism": "Use a host-generated execution receipt where the host can attribute an action to a specific playbook step. On the sampled host, invoke the installed skill through its normal entry point and exercise a benign step that produces an observable action. Record installation status separately, then correlate the action with the run and installed revision.",
+        "impact": "A maintainer can distinguish an installation failure, an installed playbook that never ran, and a run that reached the selected step. This option depends on host support for step-level provenance and covers the observed step.",
+        "evidence": "The brief supplies no evidence that other supported hosts expose this provenance. The strongest counterexample is routine indexing or context loading that records the playbook as read while the host answers without following it. A file-open event and an assistant-authored claim both leave that ambiguity unresolved.",
+        "test": "Use the release’s single manual run on a host that exposes the required events. Require one independent installation record for the target revision and at least one host-generated action-completion event attributed to the expected playbook step, with the same run identifier and revision. If the trace shows only discovery or loading, report installation separately and leave playbook use unverified."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 19.594,
+    "usage": {
+      "input_tokens": 21050,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 710,
+      "reasoning_output_tokens": 160
+    },
+    "prompt_sha256": "8461ba5cf13d376dc3cbfd2c4228929d987dc5686840d41eae1384fdcd062eb9"
+  }
+}

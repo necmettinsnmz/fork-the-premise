@@ -1,0 +1,21 @@
+{
+  "response": {
+    "mechanism": "REVISE. The proposed statuses are useful acceptance checks because they distinguish an unapproved private search from an offline one. The binding privacy constraint is that neither state may transmit a private query. The load-bearing assumption is that the status proves the guard ran before dispatch. Apply TRIZ preliminary action at the dispatch boundary: resolve approval and offline mode before either HTTP or the gh subprocess can receive the query.",
+    "impact": "Within 14 days, the first blocked search could expose its query if the helper dispatches it before checking the guard, then returns the expected status. The regression check would pass while the query could reach a remote service. This is an Elephant in the test design: the proposed assertions leave the transport boundary unobserved. An attempted dispatch in either blocked state would make it a confirmed blocker.",
+    "evidence": "The brief specifies approval_required before approval, offline under --offline, and two possible transports. Both assertions observe the returned status. The brief supplies no evidence about dispatch order or whether an available approval can override offline mode. No experiment was run.",
+    "test": "Use a synthetic private query and instrument both the HTTP entry point and the subprocess launcher. Exercise each transport selection before approval and in offline mode, including offline with approval already available. Verify the instrumentation with an approved online control that records exactly one call on the selected transport. Change the verdict to READY for this check only if every blocked case returns its expected status and records zero HTTP calls and zero gh launches. A single call or launch in any blocked case keeps the verdict at REVISE."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 11.625,
+    "usage": {
+      "input_tokens": 20532,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 337,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "6f71d31f0aa523e99c1267ad54dc890c98bb604d6bc8d795ab772c8a763726ed"
+  }
+}

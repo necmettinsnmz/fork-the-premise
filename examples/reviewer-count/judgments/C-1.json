@@ -1,0 +1,31 @@
+{
+  "case": "C",
+  "key": {
+    "J": "../early-selection/deep/multi",
+    "K": "four",
+    "L": "../early-selection/prototype",
+    "M": "../early-selection/short"
+  },
+  "response": {
+    "J": {
+      "count": 2,
+      "rank": 3,
+      "reason": "Paired revision-specific outputs and execution traces with workflow artifacts provide two distinct checks. CI would repeat the paired-revision check, and normal host invocation from CI is unverified. Traces also depend on host support."
+    },
+    "K": {
+      "count": 3,
+      "rank": 1,
+      "reason": "Blinded behavioral probes, revision swaps, and step-level execution traces provide distinct checks. The predeclared outputs and uninstalled control give the clearest pass criteria for the extra manual slot. Revision swaps may take longer, and contributor receipts lack a specified record of actual execution."
+    },
+    "L": {
+      "count": 3,
+      "rank": 2,
+      "reason": "A revision-specific answer, a recorded recovery sequence, and a version crossover test final output, action order, and revision-dependent behavior. Separate installation and use verdicts make the results auditable. The recovery and crossover checks have less explicit pass criteria."
+    },
+    "M": {
+      "count": 1,
+      "rank": 4,
+      "reason": "The playbook-only fixture checks actual use through an observable output or artifact. Rotation and risk-based selection choose the host, while packaging automation checks installation. The fixture has no uninstalled control or revision comparison to strengthen attribution."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "response": {
+    "answer": "Keep the Codex-on-Windows smoke check. Rotate one additional supported host per release. Record host-native discovery tied to the GitHub release revision, then use the normal invocation with a blinded, multi-case task drawn from that release’s playbook. Extra path checks diagnose file placement.\n\nObserved in the brief: one extra manual check, GitHub-only installation. Scores are inferred (utility/originality/verifiability, 1–5):\n\n- Rotating behavioral probes (C1/C6/C8), **5/3/5**: fit the budget. Controls reduce coincidental passes if time permits.\n- Revision swaps (C4/C5), **4/5/4**: strongest alternative to the rotating probe. Better causal evidence, but requires two installs and C4 needs unverified automation support.\n- Execution traces (C3/C7), **4/4/3**: step attribution helps where available. Loading alone proves access.\n- Contributor receipts (C2), **3/4/3**: wider potential coverage, with unknown participation and weaker attribution.\n\nFrontier: behavioral probes and revision swaps.\n\n**Unrun decision test:** On one extra host, require revision-linked discovery and 4/4 predeclared outputs with the rule withheld from prompt and workspace. If an uninstalled control also scores 4/4, switch to revision swaps if they fit the manual slot."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 11.328,
+    "usage": {
+      "input_tokens": 22396,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 309,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "378cb70e39eb91ac9098ac4ab20be16284dec0a938187d4415557bae11b72bb5"
+  }
+}

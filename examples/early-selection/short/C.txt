@@ -1,0 +1,10 @@
+Approve a rotating manual smoke test, one additional supported host per release. The strongest assumption is that a successful install predicts playbook use. A concrete failure mechanism is that the installer writes the skill successfully while the host never discovers it or answers from the prompt alone.
+
+- **Installation proof** — Install from the GitHub release in a clean profile and confirm the host lists the skill as available.
+- **Use proof** — Invoke it on a harmless fixture whose expected action is specified only in the playbook. Verify the resulting output or artifact.
+
+Rotation spreads coverage across hosts. A risk-based alternative tests the host whose integration changed most. An automation alternative checks GitHub packaging and installer compatibility across hosts, reserving the manual slot for actual use.
+
+Run both checks on one additional host before adopting rotation. If discovery fails or the expected action is absent, block the verified-support claim for that host and prioritize its integration. Broader automation is optional.
+
+Experiment not run.

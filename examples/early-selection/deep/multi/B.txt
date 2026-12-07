@@ -1,0 +1,6 @@
+**REVISE.** Use repeated single-arm timings to choose the fastest default. Keep the concurrent results as evidence for four-way execution.
+
+- **Baseline — concurrent timing.** Observed: four arms run concurrently once per case on one model, with startup included in median wall times. Utility 2/5, originality 2/5, verifiability 4/5. Matched cases support a direct comparison under that workload. More cases leave transfer to solo requests untested.
+- **C1 and C2 — isolated timing.** Both use the same mechanism. C1 also repeats the concurrent comparison. Utility 5/5, originality 2/5, verifiability 5/5. Serial benchmarking is standard, directly measures the target workload, and reuses the cases and model. It alone sits on the Pareto frontier. Uneven contention is plausible. Its effect on rankings and the user’s startup mix are unknown.
+
+**One test (unrun).** Repeat solo requests in randomized, balanced order, including startup. Match the user’s startup mix or test cold and warm separately. If one arm beats every rival on median latency with simultaneous 95% confidence, select it. Otherwise leave the choice open.

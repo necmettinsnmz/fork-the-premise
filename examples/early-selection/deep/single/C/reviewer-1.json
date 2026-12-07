@@ -1,0 +1,21 @@
+{
+  "response": {
+    "mechanism": "Rotate a single end-to-end smoke check across supported hosts beyond Codex on Windows. On each release, a maintainer installs the GitHub release artifact into a clean profile on the next host in the rotation. In that same check, capture two observations: the host discovers the expected installed skill, and a fresh session given only a neutral fixture prompt produces a distinctive outcome required by the skill’s playbook. Keep the expected outcome out of the prompt and use a host-provided skill-use trace as additional evidence where available.",
+    "impact": "The maintainer stays within one additional manual check per release and can distinguish installation or discovery failures from failures to apply the playbook. Added path checks can verify file placement. The behavioral fixture tests whether the installed instructions affect the host’s work. Each result covers one host on one release, so coverage across hosts accumulates over the rotation.",
+    "evidence": "The brief establishes the one-check budget and identifies more path checks as already considered. No experiment was run. Public alternatives and personal novelty were unassessed. The main uncertainty is whether the fixture reliably distinguishes playbook use from the host’s default behavior.",
+    "test": "On the next release, use the single extra check on one supported host beyond Codex on Windows. Require 2 of 2 observations to pass: the host discovers the expected skill from the release installation, and the first fresh-session response satisfies every predeclared fixture assertion without a retry or hint. If the distinctive behavior is already present in the prompt or can be explained by the host’s ordinary behavior, record playbook use as inconclusive even if installation passes."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 14.047,
+    "usage": {
+      "input_tokens": 20987,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 421,
+      "reasoning_output_tokens": 71
+    },
+    "prompt_sha256": "cf3f529bfd97785e938ef22c043234d18158d55a1d37c1320825ffc18fee57d7"
+  }
+}

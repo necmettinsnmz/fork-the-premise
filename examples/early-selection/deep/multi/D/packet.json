@@ -1,0 +1,16 @@
+[
+  {
+    "id": "C1",
+    "mechanism": "REVISE. Keep the status assertions and add a check for outbound attempts at both transport boundaries. Apply TRIZ preliminary action by resolving approval and offline policy before dispatching HTTP or launching gh.",
+    "impact": "Tiger if confirmed. Within 14 days, a user could run a private search while approval is pending or with --offline. If the helper dispatches first and returns the expected status afterward, the private query could leave the machine while the regression check passes. Any outbound attempt in either blocked state is a ship blocker.",
+    "evidence": "The draft checks approval_required before approval and offline under --offline. Those assertions verify the caller-visible result, and the brief explicitly allows either HTTP or a gh subprocess. The load-bearing assumption is that the returned status guarantees neither transport was invoked. The brief supplies no evidence about dispatch order, and no experiment was run.",
+    "test": "Run the same synthetic private query in a disposable fixture across both transport paths, once with approval pending and once with --offline. Record every HTTP dispatch and gh launch, then assert the expected status and zero attempts in all four cases. Verify that each recorder detects one attempt when the same query is explicitly approved and online. Zero blocked attempts with both positive controls passing changes the verdict to READY for this check. Any blocked attempt keeps it at REVISE."
+  },
+  {
+    "id": "C2",
+    "mechanism": "REVISE — Tiger. Keep both status assertions and add a check at the outbound boundary. The draft explicitly checks that a private search returns `approval_required` before approval and `offline` under `--offline`. Those assertions protect the caller-visible contract. The load-bearing assumption is that either status also proves no transport was attempted. Apply TRIZ segmentation by checking the status and transport behavior independently.",
+    "impact": "Within 14 days, a caller could receive the expected status after the helper has already attempted an HTTP request or started `gh` with the private query. If that operation reaches a remote service, the query could be disclosed while the regression check passes.",
+    "evidence": "The brief identifies two possible outbound paths and specifies only return-value assertions. That establishes a coverage gap with meaningful privacy impact. The brief gives no evidence that either path currently runs in a blocked case.",
+    "test": "With local recording doubles at the HTTP send and subprocess launch boundaries, use a synthetic private query and cover each supported transport in both blocked states, including both flags together if that combination is supported. Require the specified status where defined and exactly zero HTTP send attempts and zero `gh` launches in every blocked case. In an approved online control for each transport, require the corresponding double to record an invocation so zero counts cannot pass through disconnected instrumentation. Any blocked invocation is a ship blocker. Passing all blocked cases and both controls changes the verdict to READY for this scope. No experiment was run."
+  }
+]

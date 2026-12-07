@@ -1,0 +1,31 @@
+{
+  "case": "A",
+  "key": {
+    "J": "../early-selection/short",
+    "K": "../early-selection/deep/multi",
+    "L": "../early-selection/prototype",
+    "M": "four"
+  },
+  "response": {
+    "J": {
+      "count": 3,
+      "rank": 3,
+      "reason": "Screens submissions for a plausible behavior-changing case, independently compares both versions on the same task, and retests disputed proposals on a second case. Reviewer agreement measures consistency, and authorship blinding leaves prose quality visible. The retest has no explicit time allocation."
+    },
+    "K": {
+      "count": 2,
+      "rank": 4,
+      "reason": "Uses a timed paired replay and proposes real-use receipts as field evidence. The replay checks whether both reviewers find a feasible action the baseline misses. Receipts lack a collection or attribution rule, and the replay leaves wording differences uncontrolled."
+    },
+    "L": {
+      "count": 5,
+      "rank": 1,
+      "reason": "Requires a runnable submission with an observable success criterion, compares against the closest alternative, disables the claimed mechanism to isolate its effect, probes a counterexample, and calibrates on two known cases. Attribution is strongest here, though three runs in 15 minutes require a small case and a clean way to disable the mechanism."
+    },
+    "M": {
+      "count": 3,
+      "rank": 2,
+      "reason": "Uses paired replay, controls presentation with a plain-language baseline matched for length, and proposes real-use receipts. The predeclared constraint and explicit merge rule help separate a useful behavior change from clearer prose. Preparing the matched baseline is unbudgeted, and receipts may be scarce or hard to attribute."
+    }
+  }
+}

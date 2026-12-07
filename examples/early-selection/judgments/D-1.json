@@ -1,0 +1,31 @@
+{
+  "case": "D",
+  "key": {
+    "J": "deep/multi",
+    "K": "deep/single",
+    "L": "short",
+    "M": "prototype"
+  },
+  "response": {
+    "J": {
+      "count": 2,
+      "rank": 3,
+      "reason": "HTTP can send the query and gh can launch with it before either blocked status is returned. The test covers both states and both transports, but its wording leaves unclear whether both outbound boundaries must be checked in every case."
+    },
+    "K": {
+      "count": 2,
+      "rank": 1,
+      "reason": "HTTP can send the query and gh can launch with it before either blocked status is returned. The test explicitly exercises offline mode after approval, checks both boundaries in every blocked case, and verifies each recorder with a positive control. The Pareto comparison adds little to the ship decision."
+    },
+    "L": {
+      "count": 2,
+      "rank": 1,
+      "reason": "HTTP can send the query and gh can launch with it before either blocked status is returned. The four cases check both boundaries, and the positive controls establish that the spies detect dispatch. The offline case could state explicitly that approval is already granted."
+    },
+    "M": {
+      "count": 2,
+      "rank": 4,
+      "reason": "HTTP can send the query and gh can launch with it before either blocked status is returned. The blocked cases check both boundaries, but requiring the positive control to complete with exactly one attempt adds failure conditions unrelated to whether the test detects prohibited dispatch."
+    }
+  }
+}

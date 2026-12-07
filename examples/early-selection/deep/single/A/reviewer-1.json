@@ -1,0 +1,21 @@
+{
+  "response": {
+    "mechanism": "Use a one-case counterfactual as the submission format. The contributor supplies one concrete input, predicts what the existing skill would do, predicts what the proposed mechanism would do, and names an observable outcome that makes the difference useful. Each reviewer independently marks whether the two paths differ in what they do and whether that difference would help the maintainer. Advance only when both can point to the same changed action and useful outcome.",
+    "impact": "Contributors do the work of making the claimed difference inspectable. Reviewers spend their limited time judging one concrete case. Card counts measure volume and star ratings record preference. The paired case checks whether a proposal changes an action in a way that matters. A positive verdict applies to the case shown, and one case can miss mechanisms whose value emerges across several uses.",
+    "evidence": "The brief establishes a two-reviewer, 30-minute weekly budget and identifies card counts and star ratings as already considered. No experiment was run. The main failure hypothesis is that a contributor can make a rephrasing look novel by understating what the current skill already does. The proposed check tests whether reviewers catch that move.",
+    "test": "Prepare six unlabeled cases in advance, including three that change an action with a useful consequence and three rephrasings, one of which understates the baseline. Give each reviewer 12 minutes to score all six independently against the current skill. Use the final six reviewer-minutes to tally. Continue only if both reviewers independently advance at least two of the three genuine changes, neither advances any rephrasing, and the total stays within 30 reviewer-minutes."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 11.953,
+    "usage": {
+      "input_tokens": 20975,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 348,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "952e723516b16f621dfc40477be83cde21a7f4206aa99cdcd7dda40af15c8db5"
+  }
+}

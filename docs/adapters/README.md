@@ -20,7 +20,7 @@ For manual installation, copy the entire `skills/fork-the-premise` directory to 
 | [Cursor](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) | `cursor` | `.agents/skills/` | Select the skill from the slash picker or use the natural-language request |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini-cli` | `.agents/skills/` | Use the natural-language request and confirm activation if prompted |
 
-Deep works with one agent on every host. Claude Code's `context: fork` is a host extension. Codex and Antigravity can use native isolated tasks when enabled and authorized. Check what context a host passes forward before describing its result as independent. The shared skill uses standard frontmatter across all installations.
+Deep works with one agent on every host. To enable independent review, map three reviewers (four for `--reviewers 4`) and a separate judge to new sessions with conversation inheritance disabled. Verify the host's actual context behavior before using a fork or subagent. Give the judge only the neutral brief, evidence, rubric and shuffled packet. Use same-context deep review if the host cannot isolate sessions or if offline mode precludes the handoff. [Independent review protocol](../../skills/fork-the-premise/references/independent-review.md)
 
 ## Codex CLI on Windows
 

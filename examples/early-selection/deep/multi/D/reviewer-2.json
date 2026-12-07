@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "REVISE — Tiger. Keep both status assertions and add a check at the outbound boundary. The draft explicitly checks that a private search returns `approval_required` before approval and `offline` under `--offline`. Those assertions protect the caller-visible contract. The load-bearing assumption is that either status also proves no transport was attempted. Apply TRIZ segmentation by checking the status and transport behavior independently.",
+        "impact": "Within 14 days, a caller could receive the expected status after the helper has already attempted an HTTP request or started `gh` with the private query. If that operation reaches a remote service, the query could be disclosed while the regression check passes.",
+        "evidence": "The brief identifies two possible outbound paths and specifies only return-value assertions. That establishes a coverage gap with meaningful privacy impact. The brief gives no evidence that either path currently runs in a blocked case.",
+        "test": "With local recording doubles at the HTTP send and subprocess launch boundaries, use a synthetic private query and cover each supported transport in both blocked states, including both flags together if that combination is supported. Require the specified status where defined and exactly zero HTTP send attempts and zero `gh` launches in every blocked case. In an approved online control for each transport, require the corresponding double to record an invocation so zero counts cannot pass through disconnected instrumentation. Any blocked invocation is a ship blocker. Passing all blocked cases and both controls changes the verdict to READY for this scope. No experiment was run."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 11.016,
+    "usage": {
+      "input_tokens": 20585,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 330,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "49fba238424ae9a8442fa3c7d62205dbc5adf9908eda9a485eb326242deae624"
+  }
+}

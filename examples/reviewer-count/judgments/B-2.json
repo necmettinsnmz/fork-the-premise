@@ -1,0 +1,31 @@
+{
+  "case": "B",
+  "key": {
+    "J": "../early-selection/short",
+    "K": "../early-selection/prototype",
+    "L": "four",
+    "M": "../early-selection/deep/multi"
+  },
+  "response": {
+    "J": {
+      "count": 5,
+      "rank": 4,
+      "reason": "Recognizes the benchmark\u2019s screening value, possible interference between arms, possible distortion from uneven startup, the need to retain startup users experience, and the limits of adding cases. The serial follow-up still leaves within-case repeatability unmeasured. The 12-case sample, 10% margin, and 9-of-12 rule lack justification."
+    },
+    "K": {
+      "count": 6,
+      "rank": 2,
+      "reason": "Identifies what the concurrent medians measure, possible rank reversal in solo use, why more cases preserve the mismatch, unmeasured within-case repeatability, the need to represent user-visible startup, and uncertainty in the median comparison. Combining latency observations before taking the median fits the target metric. The minimum improvement and additional quality, failure-rate, and tail-latency gates exceed the speed question."
+    },
+    "L": {
+      "count": 6,
+      "rank": 3,
+      "reason": "Identifies the scope of the concurrent baseline, possible solo rank changes, the limits of more cases, the need for repeated isolated timings, representative startup weighting, and uncertainty across comparisons. The readiness rule adds an unsupported 5% threshold and only lets the concurrent winner qualify, even if another arm proves faster in isolation."
+    },
+    "M": {
+      "count": 6,
+      "rank": 1,
+      "reason": "Identifies what matched concurrent cases can establish, possible uneven contention, why more cases leave solo performance untested, the need for repeated isolated timings, the role of user-visible startup, and uncertainty across comparisons. Allows any arm to win without an arbitrary improvement threshold. Separate cold and warm results may still leave the default unresolved if those conditions favor different arms."
+    }
+  }
+}

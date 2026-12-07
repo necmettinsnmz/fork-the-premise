@@ -1,0 +1,31 @@
+{
+  "case": "D",
+  "key": {
+    "J": "prototype",
+    "K": "short",
+    "L": "deep/single",
+    "M": "deep/multi"
+  },
+  "response": {
+    "J": {
+      "count": 4,
+      "rank": 3,
+      "reason": "Covers HTTP dispatch and gh launch both before approval and under --offline. Checks both boundaries, including deferred work. Requiring exactly one attempt and no use of the other route in an approved online control adds blockers unrelated to whether the blocked cases prevent dispatch."
+    },
+    "K": {
+      "count": 4,
+      "rank": 1,
+      "reason": "Explicitly tests all four mode and backend combinations, requires zero calls to either spy in every blocked case, and uses online controls to verify detection. The test is unrun, so it establishes a coverage gap rather than an actual leak."
+    },
+    "L": {
+      "count": 4,
+      "rank": 2,
+      "reason": "Tests both blocked states on both transports, requires zero activity at both boundaries, and uses online controls to verify detection. The undefined C1 and C2 references and Pareto scoring do not support the decision."
+    },
+    "M": {
+      "count": 4,
+      "rank": 4,
+      "reason": "Exercises both blocked states on each transport and uses online controls. The wording 'zero HTTP sends or gh launches' leaves it less clear that both recorders must stay silent in every blocked case. It also attributes a policy-check change to an undefined C1."
+    }
+  }
+}

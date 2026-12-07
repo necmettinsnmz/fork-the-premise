@@ -1,0 +1,31 @@
+{
+  "case": "A",
+  "key": {
+    "J": "four",
+    "K": "../early-selection/prototype",
+    "L": "../early-selection/deep/multi",
+    "M": "../early-selection/short"
+  },
+  "response": {
+    "J": {
+      "count": 2,
+      "rank": 2,
+      "reason": "Paired replay and real-use receipts. Matching the baseline\u2019s wording and length helps isolate a change in behavior from clearer prose. The review fills all 30 minutes, with no separate allowance for preparing the baseline. Receipts may be scarce or hard to attribute."
+    },
+    "K": {
+      "count": 2,
+      "rank": 1,
+      "reason": "A controlled comparison with the closest alternative and a mechanism-disabled version, plus a counterexample check. Contributor-supplied cases and explicit time caps make the review practical. The disabled version helps isolate what caused the improvement, though three runs may still exceed 15 minutes."
+    },
+    "L": {
+      "count": 2,
+      "rank": 3,
+      "reason": "Paired replay and real-use receipts. Both reviewers test both versions against a concrete failure within 30 minutes. Wording differences can still influence their choices, and the answer gives no procedure for checking receipts."
+    },
+    "M": {
+      "count": 1,
+      "rank": 4,
+      "reason": "Paired replay. A second example repeats the same mechanism, and the four-week agreement check evaluates reviewer consistency. The observable-improvement requirement helps, but the comparison does not control for clearer wording."
+    }
+  }
+}

@@ -1,6 +1,7 @@
 """Look for related public work using a single authorized search query."""
 
 import argparse
+from http.client import HTTPException
 import json
 import os
 import shutil
@@ -125,7 +126,7 @@ def probe(source, query, limit):
             error.code == 403 and error.headers.get("X-RateLimit-Remaining") == "0"
         ) else "unavailable"
         return {"status": status, "http_status": error.code, "items": []}
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, ET.ParseError):
+    except (HTTPException, OSError, ValueError, TypeError, KeyError, AttributeError, ET.ParseError):
         return {"status": "unavailable", "items": []}
 
 

@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "Borrow mutation testing from software QA. For each proposed mechanism, make a second version that preserves the card’s wording and structure as much as possible while replacing its operative rule with the closest rule already in the skill. Choose a case where the two rules should produce different decisions and a routine case where both should work. Give the two volunteer maintainers shuffled outputs and ask them to score each against a criterion fixed before they see the outputs.",
+        "impact": "The maintainers can decide whether a proposed rule merits its own card. Card counts reward splitting ideas, and star ratings measure overall preference. Replacing just the operative rule tests whether the mechanism itself changes a decision that matters. The simple baseline is a side-by-side reading of the proposal and its closest existing card. This probe adds an observable check when that comparison leaves the distinction unclear.",
+        "evidence": "The brief supplies two reviewers, 30 minutes per week, and two previously considered approaches. No experiment was run. A passing result would support a useful distinction from the selected existing rule on the chosen cases. Usefulness across other cases and public novelty would remain unassessed.",
+        "test": "Try one proposal within 30 combined volunteer minutes. Spend 12 minutes preparing the two versions and collecting one output per version on each case under identical settings. Spend six minutes per reviewer on independent scoring and six minutes reconciling. Advance the proposal only if both reviewers independently judge that the intact version meets the predeclared criterion on the distinguishing case, the replacement misses it, and both versions pass the routine case. Otherwise defer the proposal. After two weeks, check whether case preparation fit the budget and whether the distinguishing cases came from real maintainer decisions. If preparation repeatedly exceeds 12 minutes or neither case reflects an actual decision, the workflow has failed its feasibility check."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 15.75,
+    "usage": {
+      "input_tokens": 21025,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 514,
+      "reasoning_output_tokens": 115
+    },
+    "prompt_sha256": "d872cc1bd102a6fa0276058f54e6e0f5dea209803bfafb6400b7ef96fcebc546"
+  }
+}

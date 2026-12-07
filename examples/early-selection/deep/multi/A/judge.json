@@ -1,0 +1,18 @@
+{
+  "response": {
+    "answer": "Use a paired replay on one proposal per week. Both volunteers independently apply the proposal and the closest existing card to the same archived brief. Combine C2 and C4 this way because giving each reviewer only one version confounds reviewer judgment with the mechanism.\n\nScores (utility / originality / verifiability)\n\n- Paired replay **5/3/5**. Tests for a useful change in action within one weekly slot.\n- Real-use receipt **4/4/3**. Adds evidence from practice, but depends on opportunities to use the mechanism.\n- Counts and stars **2/1/4**. Easy to log, with unknown predictive value. Drop them as gates.\n\nReplay and receipts form the Pareto frontier. The brief establishes two volunteers and 30 minutes weekly. Replay’s advantage is inferred. Real-world benefit remains unknown.\n\n**Unrun test:** Agree on a concrete failure, then spend 10 minutes per reviewer sketching both responses and 10 minutes comparing. Advance only if both independently identify the same feasible action that addresses the failure the existing card leaves open. Otherwise defer the proposal."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 10.11,
+    "usage": {
+      "input_tokens": 21068,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 293,
+      "reasoning_output_tokens": 46
+    },
+    "prompt_sha256": "6802fcabc09ce710d40cc6df4f9d931b232b717b0c89a058e98ebcae10d6818e"
+  }
+}

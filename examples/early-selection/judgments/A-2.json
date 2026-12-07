@@ -1,0 +1,31 @@
+{
+  "case": "A",
+  "key": {
+    "J": "deep/multi",
+    "K": "prototype",
+    "L": "short",
+    "M": "deep/single"
+  },
+  "response": {
+    "J": {
+      "count": 2,
+      "rank": 3,
+      "reason": "Counts paired replay against the closest existing card and evidence from actual use. The replay fits the weekly slot and requires both reviewers to identify the same useful action. The answer gives no collection or review procedure for real-use evidence, which depends on opportunities to try the proposal."
+    },
+    "K": {
+      "count": 4,
+      "rank": 1,
+      "reason": "Counts a runnable comparison against the closest alternative, disabling the claimed mechanism to isolate its effect, a counterexample check, and calibration with a rewrite and a known behavior change. This gives reviewers the clearest way to attribute a benefit to the mechanism. Three runs in 15 minutes require a short, prepared case and a mechanism that can be disabled cleanly."
+    },
+    "L": {
+      "count": 3,
+      "rank": 2,
+      "reason": "Counts independent before-and-after review, a second example for disputed proposals, and a four-week trial with explicit continuation criteria. The trial fits the weekly budget, but reviewer agreement can reflect shared judgment errors, and the answer leaves the timing of second-example reviews unspecified."
+    },
+    "M": {
+      "count": 2,
+      "rank": 4,
+      "reason": "Counts the fixed-case comparison and a targeted input variation to check for cherry-picking. The proposed calibration packs six cases, two reviewers, and a star-rating comparison into 30 combined minutes without showing how each case can get enough scrutiny. The core comparison also lacks a time split for the reviewers."
+    }
+  }
+}

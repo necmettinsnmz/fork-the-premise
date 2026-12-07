@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "Give each proposal a one-line causal claim: under a named condition, it changes a specific decision or state, which produces an observable result. Use the simplest existing mechanism as the baseline. Spend the 30 weekly reviewer-minutes on one proposal: 5 minutes to write the claim, 5 minutes to choose an ordinary failure case and record both predictions, then 10 minutes per reviewer to independently score anonymized baseline and candidate outputs against the same pass condition.",
+        "impact": "Maintainers get a reason to keep, merge, or defer a proposal. Card counts measure volume and star ratings can reward presentation. A case with different predicted outcomes gives reviewers a way to judge whether the mechanism changes something they care about.",
+        "evidence": "The strongest counterexample is a polished rewrite that makes an existing fallback easier to follow. It could beat the baseline in practice while using the same mechanism. A plain-language rewrite of the baseline, preserving its trigger, decision, and effect, controls for that possibility. The supplied brief contains no experimental results.",
+        "test": "Start with a stable event replayed across a worker restart after the outcome was recorded but before acknowledgment. If the proposal claims to change recovery behavior, require exactly one recorded outcome and an acknowledged queue message. Advance it as a mechanism candidate only if both reviewers independently agree that the candidate passes, the plain-language baseline fails, and the predicted decision difference explains the result. If both versions pass, defer the mechanism claim. If the proposed distinction depends on runtime behavior that the review cannot observe, record it as unresolved."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 13.906,
+    "usage": {
+      "input_tokens": 21030,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 397,
+      "reasoning_output_tokens": 49
+    },
+    "prompt_sha256": "f0973c6cd15c3efd256c0f63317cefb4a9024bb8c03fb2f95359f8c145d1be5d"
+  }
+}

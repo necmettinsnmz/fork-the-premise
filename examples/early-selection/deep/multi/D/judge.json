@@ -1,0 +1,18 @@
+{
+  "response": {
+    "answer": "**REVISE.** Keep both status assertions and require zero outbound attempts. C1 and C2 share the same regression mechanism. C1 also proposes moving policy checks before dispatch. Reserve that implementation change for a test that shows dispatch occurs while blocked.\n\n**Observed:** The draft checks `approval_required` and `offline`. The helper can use HTTP or launch `gh`. **Inferred:** Either transport could run before the expected status is returned, letting a private query leave the machine while the test passes. **Unknown:** Whether the helper actually does this. Any blocked attempt is a ship blocker.\n\n**Utility / originality / verifiability (1–5):** Status-only 2/1/5 checks the caller contract cheaply. Status plus transport checks 5/3/5 directly tests the privacy guarantee with local recorders and dominates the baseline. More status snapshots leave the same gap.\n\n**Decision test (unrun):** Exercise both blocked states on each transport with a synthetic query. Assert the expected status and zero HTTP sends or `gh` launches. Require an approved online control to trigger each recorder. All passes make this check READY."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 9.156,
+    "usage": {
+      "input_tokens": 20745,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 251,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "772239ef700f9084ac52163985dbd9f83bb21da78046c22459512076ab3c69e0"
+  }
+}

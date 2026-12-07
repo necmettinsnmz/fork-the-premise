@@ -1,3 +1,4 @@
+from http.client import IncompleteRead
 import json
 import os
 from pathlib import Path
@@ -18,7 +19,32 @@ import local
 import probe_external as probe
 
 
+class EvaluationTests(unittest.TestCase):
+    def test_ideate_uses_only_the_selected_pack(self):
+        from eval.run import instructions
+
+        for depth in ("quick", "deep"):
+            for selected, other in (("engineering", "consumer"), ("consumer", "engineering")):
+                with self.subTest(depth=depth, selected=selected):
+                    prompt = instructions(depth, "ideate", selected)
+                    packs = SKILL / "assets/domains"
+                    self.assertIn((packs / f"{selected}.json").read_text(encoding="utf-8"), prompt)
+                    self.assertNotIn((packs / f"{other}.json").read_text(encoding="utf-8"), prompt)
+
+
 class SearchTests(unittest.TestCase):
+    def test_interrupted_response_preserves_other_provider_results(self):
+        def fetch(url, params, accept):
+            if "arxiv.org" in url:
+                raise IncompleteRead(b"partial feed")
+            return b'{"hits":[{"objectID":"123","title":"Related work"}]}'
+
+        with patch.object(probe, "fetch", side_effect=fetch):
+            results = probe.search(("arxiv", "hn"), 1, public_query="example")
+        self.assertEqual(results["arxiv"], {"status": "unavailable", "items": []})
+        self.assertEqual(results["hn"]["status"], "ok")
+        self.assertEqual(results["hn"]["items"][0]["title"], "Related work")
+
     def test_offline_and_pending_skip_all_requests_and_processes(self):
         with patch.object(probe, "fetch") as fetch, patch.object(probe.shutil, "which") as which, \
                 patch.object(probe.subprocess, "run") as run:

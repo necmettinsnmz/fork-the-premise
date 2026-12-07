@@ -1,0 +1,7 @@
+Pilot the counterfactual swap. C1 and C2 use the same mechanism: compare actions and outcomes on a fixed case. Ask contributors for one case or a short sequence, have both reviewers verify the closest existing mechanism’s behavior, and advance only when both identify the same useful change. Allow one plausible input variation if the case appears cherry-picked.
+
+Observed: The brief gives two volunteers 30 minutes weekly and identifies card counts and star ratings as baselines. Inferred: Counts measure volume, and ratings can capture perceived value, but neither isolates a mechanism change. Actual accuracy and review time are unknown.
+
+Utility / originality / verifiability (1–5): swap **5/4/4** (direct comparison, familiar method, prepared cases); stars **2/1/5** (preference, easy to score); counts **1/1/5** (volume, easy to tally). Frontier: swap and stars. Reject counts.
+
+**Unrun test.** Within 30 combined reviewer-minutes, compare swap and stars on three genuine changes and three rewrites, including one that understates existing behavior. Keep swap only if both reviewers catch two genuine changes each, accept zero rewrites, and outperform stars.

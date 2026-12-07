@@ -1,0 +1,7 @@
+No. Use the current design to screen candidates. Choosing the fastest default for an individual user requires measuring one request at a time under representative startup conditions.
+
+**Strongest assumption.** The latency ranking under four-way concurrency carries over to solo requests. If arms share a queue or compute capacity, one arm’s work can delay another. Including startup is appropriate when users experience it, but shared or uneven startup during the benchmark can shift the medians. The design permits these effects. It does not establish that they occurred. More cases improve coverage while preserving the same measurement conditions.
+
+**Blocker:** The mismatch between concurrent measurement and solo use. **Optional:** Record startup separately to explain results while keeping end-to-end latency as the decision metric.
+
+**Cheap experiment:** Rerun all four arms serially on 12 existing cases, randomizing their order within each case and matching typical startup conditions. Adopt the current winner only if it has the lowest median and beats the runner-up by at least 10% on 9 of 12 paired cases. Experiment unrun.

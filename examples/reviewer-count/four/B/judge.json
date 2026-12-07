@@ -1,0 +1,18 @@
+{
+  "response": {
+    "answer": "**REVISE.** Keep the baseline for comparing performance under four-way concurrency. Use isolated timings to select the fastest individual-user default.\n\nObserved in the brief: four arms run concurrently once per case on one model, and wall-time medians include startup. Inferred: shared scheduling or startup overlap could change the ranking for users running one arm at a time. Actual contention, rank reversal, and the user startup mix are unknown. More cases leave the workload mismatch unresolved.\n\n**Utility / originality / verifiability (1–5)**\n\n- Baseline **2/1/5**. Directly measures concurrent latency with the existing harness.\n- C1–C4 **5/3/4**. One mechanism: randomized, repeated isolated timings. It removes benchmark-induced co-running and requires repeated runs. Pareto frontier: both options. Fold C5’s startup stratification into the isolated test.\n\n**Unrun test:** Repeat all arms alone in randomized order on the same cases and model. Include startup and weight cold/warm observations by representative usage. Mark READY if the concurrent winner’s simultaneous 95% confidence bounds show at least a proposed 5% median advantage over every rival."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 9.89,
+    "usage": {
+      "input_tokens": 21881,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 264,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "c855485a7ed640120f595209394d18e4f81dd7d54d3dd46b39267393b870415f"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "REVISE — Tiger. The four-arm concurrent design gives each prompt the same cases and model, and its wall times capture startup. That supports a comparison under concurrent execution. Using the winner as an individual default assumes that co-running the four arms preserves their latency ranking when a user runs one prompt at a time. Concurrency, one run per arm per case, one model, and startup-inclusive timing are explicit. The ranking assumption is unverified.",
+        "impact": "Within 14 days, maintainers could ship arm A based on the lower concurrent median while users routinely get faster responses from arm B. If the arms share a queue or execution capacity, ordinary scheduling can make B wait longer in the four-arm run even when B completes faster in isolation. The risk becomes a blocker if the ranking reverses under representative single-user execution by a practically meaningful margin.",
+        "evidence": "The brief specifies four arms running concurrently once per case. That design cannot distinguish arm latency from the effect of co-running the other arms. More cases under the same schedule would improve precision for that schedule. Shared contention and a ranking reversal are hypotheses. No experiment was run.",
+        "test": "Apply TRIZ segmentation by keeping concurrent runs for throughput and adding a serial, one-request-at-a-time comparison for the default decision. Use the same cases and model, repeat each arm in randomized order, include startup, and examine cold and warm runs separately. Compare the concurrent winner with every alternative using paired per-case latencies. As a proposed decision threshold, treat a reversal as material if another arm is at least 5% faster at the median on the representative cold/warm mix and the paired 95% confidence interval excludes zero. Change to READY for the original winner if it leads every alternative by that same rule. If the comparison remains inconclusive, retain REVISE for a claim that one default is fastest."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 13.266,
+    "usage": {
+      "input_tokens": 20591,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 412,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "55792e247c2237742cef1e1a9d4f7eec8a7ba6f7c39eb6744f8c31cc402aded5"
+  }
+}

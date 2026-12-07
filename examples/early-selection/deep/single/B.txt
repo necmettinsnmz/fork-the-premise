@@ -1,0 +1,6 @@
+**REVISE. Use isolated timings to choose the fastest default.** Keep concurrent timings for the workload they measure.
+
+- **Concurrent baseline (utility/originality/verifiability: 2/1/5).** Observed in the brief: four arms run concurrently once per case on one model, with startup included in median wall time. This directly measures concurrent latency. Dispatch order or contention could change the ranking for solo requests (inferred). Whether either does is unknown. More cases improve precision under the same setup.
+- **Isolated comparison (5/3/4).** Both candidates use the same mechanism. Serial execution removes sibling-arm contention and directly tests the target workload. It requires reruns and startup matching. Both options are Pareto-efficient because the baseline is cheaper to verify.
+
+**Decision-changing test — unrun.** Repeat the same cases and model one arm at a time in randomized, balanced order, including startup under each user-relevant condition. Retain the concurrent winner only if paired, case-bootstrap 95% confidence intervals for every rival’s median wall time minus the winner’s median lie entirely above zero in each condition.

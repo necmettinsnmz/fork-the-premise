@@ -1,0 +1,8 @@
+**Use C6’s paired replay, with C5’s plain-language baseline.** Keep the closest existing rule as the baseline. Match wording and length so clearer prose alone cannot earn a new mechanism card.
+
+Observed from the brief: two volunteers share 30 minutes weekly, and counts and stars were already considered. Their triage value is unknown. Scores below are inferred (utility/originality/verifiability, each out of 5).
+
+- **C2/C4/C5/C6 — paired decision comparisons (5/3/5).** C4’s rule swap and routine control better isolate the mechanism, but preparation consumes 12 minutes. C6 has both reviewers assess both rules on an archived brief.
+- **C3 — real-use receipts (4/4/3).** Adds field evidence, with uncertain availability and attribution. Both groups are Pareto-frontier options. C1 only benchmarks existing signals.
+
+**Unrun test:** Use one archived failure, ten minutes per reviewer and ten to reconcile. Advance only if both independently identify the same changed action and it meets a predeclared constraint the baseline misses. If the plain-language baseline also passes, merge the wording and drop the mechanism claim.

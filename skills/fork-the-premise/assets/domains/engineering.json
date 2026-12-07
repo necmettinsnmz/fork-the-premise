@@ -12,7 +12,16 @@
   "mechanisms": [
     "Circuit breaker: divert work after a measurable saturation threshold and sample recovery before resuming.",
     "Inventory reservation: hold capacity for an interval and reclaim the hold after expiry.",
-    "Double-entry ledger: require each state change to leave a matching record of its counterparty."
+    "Double-entry ledger: require each state change to leave a matching record of its counterparty.",
+    "Lease with fencing: give each owner a generation number and reject writes from a superseded owner.",
+    "Shadow comparison: replay the same input on a candidate path and compare results before letting it serve traffic.",
+    "Pull replenishment: release upstream work only when the downstream consumer returns capacity.",
+    "Witness sample: retain a small reproducible input and its expected invariant so regressions can be checked cheaply.",
+    "Local repair: transmit a compact summary first and exchange only the records where peers disagree.",
+    "Two-choice allocation: inspect two random queues and route to the shorter one to reduce imbalance without global coordination.",
+    "Adaptive sampling: spend observation budget on ambiguous cases and keep a random control sample to detect blind spots.",
+    "Counterfactual removal: temporarily disable one dependency on recorded inputs to identify which outcomes actually require it.",
+    "Deferred binding: preserve enough raw information to decide a policy when its relevant constraints become known."
   ],
   "example_probe": "Replay one stable event across a worker restart. Require exactly one recorded outcome and an acknowledged queue message."
 }

@@ -1,0 +1,31 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "Use the one additional manual check for a paired canary on one supported host, then rotate hosts across releases. Install the smoke skill from GitHub and collect separate evidence that the host discovered the installed copy, such as a native listing or loader record where available. Give two fresh sessions the same task with two fixture variants that differ only in a distinctive, harmless playbook instruction. Check whether each output follows its assigned variant.",
+        "impact": "Release maintainers get a direct check that changing the installed playbook changes behavior on the sampled host. Users of that host benefit from detection of regressions where the skill is discoverable but its instructions have no effect. Coverage accumulates across releases.",
+        "evidence": "More path checks, which the maintainer already considered, remain a cheap installation diagnostic where the expected location is part of the host contract. They establish file placement. The paired canary tests instruction influence. A fixture result leaves production playbook use unverified. No experiment was run. Public alternatives and personal novelty remain unassessed.",
+        "test": "On the first additional host, pass only if the host shows the expected GitHub-installed revision, or an identifier independently mapped to that revision, and both fresh sessions emit their assigned indicator without emitting the other variant's indicator. A missing discovery signal leaves installation unverified. Any output mismatch fails the playbook-use check."
+      },
+      {
+        "mechanism": "Use the one additional manual check to run a real maintainer task on one supported host. Capture installation evidence independently, then inspect the host's execution record for access to the installed playbook and verify a playbook-prescribed action in the resulting artifact. Select an action whose observable result is absent from the task prompt.",
+        "impact": "Maintainers get evidence tied to an actual workflow and can catch failures a minimal fixture might miss, such as a playbook loading successfully while a required step is skipped. The check depends on the host exposing a usable execution record and on the playbook prescribing an observable action.",
+        "evidence": "This approach witnesses a workflow outcome from the real playbook. A load record shows access, and the artifact shows task behavior. Their agreement supports playbook use, though a host could perform the same step independently. More path checks retain their value for diagnosing installation failures. No experiment was run.",
+        "test": "Pick one task with a distinctive action and run it in a fresh session. Pass only if installation evidence identifies the expected GitHub revision, the execution record shows access to that installed copy, and the artifact contains the expected result of the selected action. If the host lacks a usable execution record, the playbook-use result is inconclusive."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 17.609,
+    "usage": {
+      "input_tokens": 21046,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 644,
+      "reasoning_output_tokens": 66
+    },
+    "prompt_sha256": "d07d0e0723f3c1bfd8a657a626415ae03fae7fb315f0f8c65aed4051fdce58db"
+  }
+}

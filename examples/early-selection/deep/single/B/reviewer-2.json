@@ -1,0 +1,21 @@
+{
+  "response": {
+    "mechanism": "REVISE. Keep the concurrent benchmark, but use it to pick the default only if its winner also wins under individual-user conditions. One model and the same cases give the four arms a common basis for comparison. The load-bearing assumption is that startup-inclusive latency preserves the same ranking when each arm runs alone. Concurrent execution, one run per arm per case, one model, and inclusion of startup are explicit design choices. Comparable queueing across arms is an assumption.",
+    "impact": "Tiger if the ranking reverses in isolation. Within 14 days, maintainers could ship an arm that looked fastest because it repeatedly got an earlier dispatch slot. If the four requests contend for capacity, later arms can accumulate startup wait. An individual user's request has no sibling arms from the benchmark, so the shipped default could deliver a higher median wait than another arm.",
+    "evidence": "The design runs all four arms concurrently and includes startup in each wall time. That makes dispatch order a plausible source of a systematic advantage, even across more cases. The brief gives neither dispatch-order data nor isolated timings. If the backend gives each arm equivalent dispatch and capacity, this mechanism may have little effect.",
+    "test": "Use TRIZ segmentation to separate the concurrent comparison from the individual-user decision. On the same cases and model, repeat the runs in randomized, balanced order, one arm at a time, with startup included and cold and warm starts matched across arms. For each challenger, estimate the median paired latency difference against the concurrent winner and a case-level 95% confidence interval. Change to READY and retain the baseline if every interval is wholly above 0 ms in both startup conditions. An interval wholly below 0 ms confirms a reversal in that condition. An interval touching or crossing 0 ms leaves REVISE in place. No experiment was run."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 12.969,
+    "usage": {
+      "input_tokens": 20537,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 389,
+      "reasoning_output_tokens": 0
+    },
+    "prompt_sha256": "b0abc326a7623af6dedd9109e24641382c897268d37feb5387715c9575152e22"
+  }
+}

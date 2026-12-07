@@ -1,0 +1,25 @@
+{
+  "response": {
+    "candidates": [
+      {
+        "mechanism": "Use a paired replay on one proposal per week. Each volunteer gets the same archived brief, the closest existing skill instruction, and the proposed instruction stripped of its name and rationale. Each spends up to ten minutes independently sketching the response each instruction would produce. They spend the remaining ten minutes comparing which action, decision, or check changed and what concrete failure that change would address.",
+        "impact": "Maintainers get a keep-or-defer decision within the 30-minute weekly slot. The replay tests whether the proposal changes what the skill would do on a real brief. Card counts measure inventory, and star ratings summarize preference. The tradeoff is throughput and coverage: one brief can miss a mechanism that only matters under a specific constraint.",
+        "evidence": "The two-volunteer limit favors reusing an archived brief and comparing directly against an existing instruction. No experiment was run. Reviewer agreement would support a distinction within the current skill on that brief. Broader novelty and downstream usefulness remain unverified.",
+        "test": "In one weekly slot, use a brief with a concrete failure agreed in advance. Keep the proposal only if both volunteers independently identify the same changed action, decision, or check and can point to how it addresses the failure in the proposed sketch while the baseline sketch leaves it open. Defer on disagreement or if the review exceeds 30 minutes."
+      }
+    ]
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 11.922,
+    "usage": {
+      "input_tokens": 21021,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 368,
+      "reasoning_output_tokens": 62
+    },
+    "prompt_sha256": "3540e8ff26ba80cd2964c93c575ede035b3e9729f9d14736f103560defef029f"
+  }
+}

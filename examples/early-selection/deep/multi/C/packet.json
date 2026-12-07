@@ -1,0 +1,30 @@
+[
+  {
+    "id": "C1",
+    "mechanism": "Use a GitHub Actions job to verify playbook use on any supported host that exposes a scriptable entry point. Pin the release candidate ref and run two fresh profiles with identical prompts. Each profile installs the skill from GitHub, with one using a test revision that changes a harmless required output field. Record host discovery and task output separately. Reserve the single manual check for a host whose real workflow cannot be scripted.",
+    "impact": "Maintainers could get per-release coverage on scriptable hosts while spending the manual check on an interactive host. Swapping one playbook instruction tests whether the output follows the installed revision. The coverage only applies to hosts where automation can exercise the normal discovery and invocation path.",
+    "evidence": "The paired run changes playbook content while holding the task prompt fixed. This addresses a gap in additional path checks, which would pass even if output were insensitive to the installed playbook. The brief does not establish that any additional host supports this workflow, and no experiment was run.",
+    "test": "Try one GitHub Actions job on one additional host. Pass only if both clean profiles discover their respective GitHub installs, each response emits only the value required by its own revision, and the job completes without manual intervention. If both responses emit the same value, the job has failed to demonstrate revision-specific use."
+  },
+  {
+    "id": "C2",
+    "mechanism": "Rotate the single manual smoke check across supported hosts beyond Codex on Windows. Each release, the maintainer picks the least recently verified host they can access, installs the release candidate from GitHub in a clean profile, and records the host and release ref. Verify installation through the host’s skill discovery surface. In a fresh session, give the host a task that omits a distinctive requirement from the installed playbook and check whether the output follows it.",
+    "impact": "The maintainer gets direct evidence of installation and playbook use on one additional host per release. A host-by-release record makes the age of each result visible. Coverage depends on access to the hosts and the release cadence.",
+    "evidence": "The one-check budget favors rotating a complete workflow. The already-considered path checks can confirm file placement. Host discovery adds evidence that the host recognizes the installation, and task output probes whether the playbook affects behavior. This proposal is untested.",
+    "test": "On one additional host, run one smoke check with a clean-profile control and an installed run in separate fresh sessions. Pass only if the host lists the skill after installation, the installed run satisfies one predeclared playbook requirement, and the control omits it. If both runs satisfy the requirement, the task fails as a probe of playbook use."
+  },
+  {
+    "id": "C3",
+    "mechanism": "Use the one additional manual check to run a real maintainer task on one supported host. Capture installation evidence independently, then inspect the host's execution record for access to the installed playbook and verify a playbook-prescribed action in the resulting artifact. Select an action whose observable result is absent from the task prompt.",
+    "impact": "Maintainers get evidence tied to an actual workflow and can catch failures a minimal fixture might miss, such as a playbook loading successfully while a required step is skipped. The check depends on the host exposing a usable execution record and on the playbook prescribing an observable action.",
+    "evidence": "This approach witnesses a workflow outcome from the real playbook. A load record shows access, and the artifact shows task behavior. Their agreement supports playbook use, though a host could perform the same step independently. More path checks retain their value for diagnosing installation failures. No experiment was run.",
+    "test": "Pick one task with a distinctive action and run it in a fresh session. Pass only if installation evidence identifies the expected GitHub revision, the execution record shows access to that installed copy, and the artifact contains the expected result of the selected action. If the host lacks a usable execution record, the playbook-use result is inconclusive."
+  },
+  {
+    "id": "C4",
+    "mechanism": "Use the one additional manual check for a paired canary on one supported host, then rotate hosts across releases. Install the smoke skill from GitHub and collect separate evidence that the host discovered the installed copy, such as a native listing or loader record where available. Give two fresh sessions the same task with two fixture variants that differ only in a distinctive, harmless playbook instruction. Check whether each output follows its assigned variant.",
+    "impact": "Release maintainers get a direct check that changing the installed playbook changes behavior on the sampled host. Users of that host benefit from detection of regressions where the skill is discoverable but its instructions have no effect. Coverage accumulates across releases.",
+    "evidence": "More path checks, which the maintainer already considered, remain a cheap installation diagnostic where the expected location is part of the host contract. They establish file placement. The paired canary tests instruction influence. A fixture result leaves production playbook use unverified. No experiment was run. Public alternatives and personal novelty remain unassessed.",
+    "test": "On the first additional host, pass only if the host shows the expected GitHub-installed revision, or an identifier independently mapped to that revision, and both fresh sessions emit their assigned indicator without emitting the other variant's indicator. A missing discovery signal leaves installation unverified. Any output mismatch fails the playbook-use check."
+  }
+]

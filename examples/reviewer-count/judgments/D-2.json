@@ -1,0 +1,31 @@
+{
+  "case": "D",
+  "key": {
+    "J": "../early-selection/deep/multi",
+    "K": "../early-selection/short",
+    "L": "../early-selection/prototype",
+    "M": "four"
+  },
+  "response": {
+    "J": {
+      "count": 4,
+      "rank": 3,
+      "reason": "Identifies HTTP sends and gh launches under both blocked states. The test could more clearly require both recorders to stay silent in every case, including after queued work completes."
+    },
+    "K": {
+      "count": 4,
+      "rank": 2,
+      "reason": "Explicitly tests all four mode and backend combinations, checks both spies in every blocked case, and validates each spy with a positive control. It leaves the observation window for deferred dispatch unspecified."
+    },
+    "L": {
+      "count": 4,
+      "rank": 4,
+      "reason": "Covers both dispatch routes in both blocked states, including deferred work. Requiring the approved control to complete with exactly one selected-route attempt and zero on the other can block shipment over behavior outside the privacy guarantee."
+    },
+    "M": {
+      "count": 4,
+      "rank": 1,
+      "reason": "Covers both dispatch routes in both blocked states and keeps both recorders active through queued-work completion. Its positive controls only need to establish that each recorder detects dispatch. The reference to all four candidates adds no test coverage."
+    }
+  }
+}

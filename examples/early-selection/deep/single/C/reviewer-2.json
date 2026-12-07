@@ -1,0 +1,21 @@
+{
+  "response": {
+    "mechanism": "Use a release-specific challenge and response on one rotating supported host beyond Codex on Windows. A maintainer starts a fresh session, captures the host’s native indication that the expected skill is installed, and invokes the skill through the normal user entry point. The prompt supplies a test input. The installed playbook contains a harmless smoke instruction that selects a receipt from that input, with the receipt values kept out of the prompt. The installation record shows what the host recognized. The exact receipt shows that the playbook affected the response.",
+    "impact": "One manual check per release yields two separately reportable results for the selected host. Keep the existing GitHub-only Windows smoke check as the baseline. Additional path checks, which were already considered, can help diagnose missing files. The challenge can expose the distinct failure where the files are present and the host recognizes the skill, but invocation produces a generic response. Rotation gives each selected host a dated result for the release actually checked.",
+    "evidence": "This is a proposal based on the supplied brief. No experiment was run, and novelty is unassessed. The strongest failure case is a false pass because the expected receipt is visible in the prompt or carried over from a previous session. A fresh session and a release-specific receipt with a private expected value reduce that risk. The check covers the challenged instruction and leaves the rest of the playbook unverified.",
+    "test": "Spend the next release’s one extra check on a supported host beyond Codex on Windows. Require two passes in the same check: the host identifies the installed skill and its release identity is independently verifiable, and the first invocation returns the exact expected receipt for a test input chosen at check time, without a retry. Record each result separately. If the installation evidence passes but the receipt is missing or wrong, the candidate fails its playbook-use threshold for that host and release."
+  },
+  "metadata": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "seconds": 15.375,
+    "usage": {
+      "input_tokens": 20996,
+      "cached_input_tokens": 17536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 509,
+      "reasoning_output_tokens": 108
+    },
+    "prompt_sha256": "2401c45beeb9a369bd5c415a90c15cf81336fddc3b862f1759c7e1daf331f115"
+  }
+}
