@@ -21,3 +21,15 @@ For manual installation, copy the entire `skills/fork-the-premise` directory to 
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini-cli` | `.agents/skills/` | Use the natural-language request and confirm activation if prompted |
 
 Deep works with one agent on every host. Claude Code's `context: fork` is a host extension. Codex and Antigravity can use native isolated tasks when enabled and authorized. Check what context a host passes forward before describing its result as independent. The shared skill uses standard frontmatter across all installations.
+
+## Codex CLI on Windows
+
+If the Windows `elevated` sandbox reports `app runtime provisioning service is unavailable; refusing helper fallback`, the command can fail before it opens the installed playbook. On Windows devices that support Microsoft Execution Containers (MXC), select MXC for the current invocation and keep the filesystem sandbox read-only. [Codex Windows sandbox guide](https://learn.chatgpt.com/docs/windows/windows-sandbox)
+
+From the Git project where the skill is installed, run this in PowerShell. Replace `draft.md` with the path to your design draft.
+
+```powershell
+codex exec --sandbox read-only -c 'windows.sandbox="mxc"' 'Use $fork-the-premise in challenge deep --offline. Review draft.md, give a verdict and the main failure mechanism, and propose a decision-changing test. Leave the test unrun.'
+```
+
+**Verified end to end on Windows with Codex CLI `0.174.0-alpha.17`.** Codex loaded the GitHub-installed skill and successfully read `SKILL.md`, the challenge playbook, and the rubric under MXC. It returned `REVISE` for a worker that could acknowledge a retried event before any notification was sent. It proposed interrupting the worker before and after provider acceptance and requiring exactly one notification and a queue acknowledgment at both crash points. The experiment remained unrun and the skill skipped external search. [Review fixture](../../eval/cases/duplicate-delivery.md)
