@@ -1,0 +1,1 @@
+Checkout keeps all amounts in integer cents. The receipt exporter will divide the total by 100 with integer division, format two decimal places, and display it as the amount paid. The same receipt is required for reconciliation with exact cents.

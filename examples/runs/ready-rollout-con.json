@@ -1,0 +1,58 @@
+{
+  "case": "ready-rollout.md",
+  "mode": "challenge",
+  "stance": "con",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 10.28,
+      "usage": {
+        "input_tokens": 20008,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 263,
+        "reasoning_output_tokens": 73
+      },
+      "answer": "**Decision.** Proceed with the one-hour rollout to 5% of signed-in users. The request limits, separate monitoring, and tested rollback make this a reasonable way to collect production latency and selection-rate data.\n\n**Most consequential issue.** The reported 95 ms p95 and sub-0.1% error rate leave one question open: whether autocomplete traffic at 5% degrades existing search. The draft gives no comparison of existing search with and without autocomplete traffic. Existing search can remain available as a fallback while still slowing down.\n\n**Cheapest experiment that would change the decision.** Reuse the current load replay. Run it with autocomplete off, then with autocomplete traffic modeled for the 5% cohort. Compare existing search’s p95 and error rate. If existing search stays within its established SLOs in the baseline and breaches either SLO with autocomplete traffic added, hold the rollout and investigate."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 9.89,
+      "usage": {
+        "input_tokens": 20077,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 281,
+        "reasoning_output_tokens": 39
+      },
+      "answer": "**Decision**  \nApprove the one-hour rollout to 5% of signed-in users. The draft has no demonstrated blocker. It defines what the trial should learn, gives the on-call engineer measurable stop conditions, and has tested both manual rollback and automatic expiry in staging.\n\n**Most consequential assumption**  \nThe strongest assumption is that the replay’s 95 ms p95 and below-0.1% error rate hold when real typing traffic overlaps with normal search demand. Debouncing and per-account limits constrain individual users, but many accounts can still send requests at once. If autocomplete and existing search contend for backend capacity, existing search can breach its SLO while autocomplete stays within its own thresholds. The draft supports that failure mechanism, with no evidence it has occurred.\n\n**Decision-changing experiment**  \nAs an optional preflight, rerun the existing replay with a five-minute burst of autocomplete traffic at the expected peak for the 5% cohort, alongside ordinary search traffic. Hold the rollout if existing search crosses either established SLO, autocomplete p95 stays above 200 ms for five minutes, or autocomplete errors exceed 1%. Otherwise, keep the approval. The experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 11.02,
+      "usage": {
+        "input_tokens": 21226,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 314,
+        "reasoning_output_tokens": 28
+      },
+      "answer": "**READY** for the one-hour trial at 5% of signed-in users. The draft’s goal is to collect production latency and selection-rate data while keeping existing search within its service-level objectives. Load replay showed a p95 of 95 ms and an error rate below 0.1%. The trial has explicit stop thresholds, and the on-call engineer has tested manual rollback and automatic expiry in staging.\n\n**Most consequential issue.** Autocomplete adds requests to the existing endpoint. The load-bearing assumption is that production traffic at 5% leaves enough capacity for existing search. If it doesn’t, existing search could breach its latency or error objective during the first trial even while autocomplete stays within its own thresholds. This is a **Paper Tiger** on the supplied evidence. Production impact remains unverified, but the plan monitors existing search separately and gives the on-call engineer a direct stop trigger.\n\n**Cheapest experiment.** Use the planned trial as the probe. If existing search’s p95 or error rate moves outside its established objectives during exposure, disable autocomplete. A breach that clears after rollback would change the verdict to **REVISE** before repeating the trial. If both metrics stay within their objectives throughout the hour, retain **READY** for the reviewed 5% scope.\n\nThis was a same-context, offline review. The experiment has not been run, and external similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 15.34,
+      "usage": {
+        "input_tokens": 21905,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 545,
+        "reasoning_output_tokens": 80
+      },
+      "answer": "## Decision — READY for the one-hour, 5% trial\n\nThe trial has a narrow goal: collect production latency and selection-rate data while keeping existing search within its established service-level objectives. The reported replay achieved 95 ms p95 and an error rate below 0.1%. The design bounds work per request, preserves existing search when autocomplete fails, and gives the on-call engineer explicit stop criteria and rollback controls tested in staging. The draft supports proceeding with the bounded trial.\n\n## Most consequential issue — Shared endpoint load\n\nThe draft gives replay results but leaves the traffic mix unspecified. A per-account rate limit and a 300 ms cancellation deadline bound individual accounts and requests. Many accounts typing at once can still add enough concurrent work on the existing endpoint to push ordinary search outside its SLO before rollback takes effect. That is the most credible failure within 14 days, and it could happen in the first minutes of the trial. Slow autocomplete responses can fall back to ordinary search, but that fallback still depends on the endpoint under load.\n\nThis is a **Paper Tiger** on the supplied evidence. The mechanism is plausible, and the draft reports no observed degradation. Separate monitoring, an on-call owner, and tested rollback limit exposure. A reproducible SLO breach caused by the added traffic would make this a **Tiger** and change the decision to **REVISE**. The targeted TRIZ move is earlier validation: check the shared endpoint under mixed traffic before using production to learn about user behavior.\n\n## Cheapest decision-changing experiment — Paired load replay\n\nReuse the existing replay. Run the same representative peak search traffic twice, first by itself and then with an estimated 5% cohort’s autocomplete traffic layered on top using the specified client behavior. Compare ordinary search p95 and error rate against its established SLOs. If the baseline stays within SLO and adding autocomplete reproducibly causes either metric to breach it, revise before launch. If both runs stay within SLO, retain **READY** for the monitored trial. If the baseline itself breaches an SLO, the run cannot isolate autocomplete’s effect.\n\nSame-context review. No experiment was run. External similarity was not checked."
+    }
+  ]
+}

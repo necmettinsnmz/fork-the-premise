@@ -1,0 +1,58 @@
+{
+  "case": "computation-cache.txt",
+  "mode": "challenge",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 8.05,
+      "usage": {
+        "input_tokens": 19821,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 168,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision.** Run a small, flag-controlled trial before enabling the cache by default.\n\n**Most consequential issue.** The 128-entry cache has no demonstrated p95 benefit. The bounded input set does not establish that inputs repeat often enough for the cache to improve p95. Hit rate can help explain the result, but p95 is the measure that should drive the decision.\n\n**Cheapest experiment that could change the decision.** Replay the same representative input sequence in the same order with the cache bypassed and with it enabled, starting the enabled run with an empty cache. Compare traced p95, use hit rate to interpret the difference, and check the cached outputs against the existing correctness oracle. Enable the cache if the outputs match and p95 improves enough to justify the change. Otherwise, leave it bypassed."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 9.03,
+      "usage": {
+        "input_tokens": 19890,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 189,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision: Approve the flagged test.** The 128-entry cap bounds cache size, the flag provides a bypass, and the existing oracle can check correctness. The supplied facts establish no blocker to running the test.\n\n**Most consequential assumption.** Inputs recur often enough before eviction for cache hits to improve p95. Immutable, bounded inputs do not establish that reuse. If calls mostly use distinct inputs or revisit them after eviction, lookup and insertion overhead can leave p95 flat or make it worse.\n\n**Cheapest decision-changing experiment.** Run the same representative call sequence with the flag off and on, starting with an empty cache. Check outputs against the oracle and record hit rate and p95. Any oracle mismatch blocks rollout. If cache-on p95 is at or above bypass p95, keep the flag off. Hit rate helps explain the result. Repeating a borderline run is optional.\n\nThe experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 10.23,
+      "usage": {
+        "input_tokens": 21043,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 298,
+        "reasoning_output_tokens": 32
+      },
+      "answer": "**READY for the flagged local test.** The draft targets one slow pure computation with immutable, bounded inputs and a 128-entry cache. The bypass flag provides a baseline, tracing measures hit rate and p95, and the existing oracle can verify results.\n\n**Most consequential issue — input reuse.** The design assumes inputs recur often enough while their entries are still cached. If the first two weeks of use contain mostly distinct inputs or repeats after eviction, the cache could add lookup overhead without improving p95. This is a **Paper Tiger** for starting the test. The draft gives no evidence about reuse, and the proposed measurements can resolve it.\n\n**Cheapest decision-changing experiment.** Replay one representative input sequence twice in the same local setup, once with the cache bypassed and once with an empty cache enabled. Check both runs against the oracle and compare p95 over the full sequence. If enabled p95 is equal to or higher than bypassed p95, revise before rollout and use hit rate to assess whether limited reuse contributed. Any oracle mismatch also changes the verdict to **REVISE**.\n\nSame-context review. No experiment was run. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 14.19,
+      "usage": {
+        "input_tokens": 21718,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 486,
+        "reasoning_output_tokens": 150
+      },
+      "answer": "**READY for a controlled test.** The draft gives the team a bounded cache, a flag that provides a bypass baseline, tracing for hit rate and p95, and an existing correctness oracle. Those are enough to test the design.\n\n**Most consequential issue:** The cache needs enough repeated inputs within its 128-entry capacity to lower p95. Immutable, bounded inputs make caching feasible, but they say nothing about reuse. A plausible first-two-week failure is that requests rarely reuse an input while it is still cached. Most requests would then pay for both the lookup and the slow computation, leaving p95 flat or worse. Even a healthy aggregate hit rate can leave p95 unchanged if misses dominate the tail. This is an unverified performance risk, with no observed blocker to running the test.\n\n**Cheapest decision-changing experiment:** Replay the same short, representative input sequence in the same order with the flag off and on. Start the enabled run with an empty cache, compare p95 over the same request window, use hit rate to interpret the result, and check the outputs against the oracle. Before running it, set the smallest p95 improvement worth keeping. An oracle mismatch changes the verdict to **REVISE**. If p95 fails to clear the cutoff and the result is stable enough to distinguish it from timing noise, **RETHINK** the cache for that workload. Clearing the cutoff with zero mismatches supports keeping it for the workload tested.\n\nSame-context review. No experiment was run. External similarity was not checked."
+    }
+  ]
+}

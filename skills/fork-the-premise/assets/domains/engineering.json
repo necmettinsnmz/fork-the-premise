@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "engineering",
+  "focus": "Reduce maintenance or runtime costs, eliminate a failure path, or improve an observable guarantee. Keep a simple implementation in the comparison.",
+  "dimensions": ["Operator", "Trigger", "Intervention", "Feedback source", "Integration surface"],
+  "cards": [
+    "Make the slow path somebody's explicit decision.",
+    "Make one layer unnecessary by changing the contract at its boundary.",
+    "Give the operator one observation that separates the two likeliest causes."
+  ],
+  "seeds": ["receipt", "checkpoint", "escrow", "switchback", "ledger", "sieve"],
+  "mechanisms": [
+    "Circuit breaker: divert work after a measurable saturation threshold and sample recovery before resuming.",
+    "Inventory reservation: hold capacity for an interval and reclaim the hold after expiry.",
+    "Double-entry ledger: require each state change to leave a matching record of its counterparty."
+  ],
+  "example_probe": "Replay one stable event across a worker restart. Require exactly one recorded outcome and an acknowledged queue message."
+}

@@ -1,0 +1,1 @@
+The requirement defines a user's day using their configured IANA timezone. The pipeline aggregates every event by UTC date and discards timestamps before joining the timezone preference. It intends to correct the dates at render time.

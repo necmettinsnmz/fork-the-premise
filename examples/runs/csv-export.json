@@ -1,0 +1,58 @@
+{
+  "case": "csv-export.txt",
+  "mode": "challenge",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 11.41,
+      "usage": {
+        "input_tokens": 19835,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 280,
+        "reasoning_output_tokens": 112
+      },
+      "answer": "**Decision** — Hold approval until retry behavior is verified when the destination contains a completed export from a different request.\n\n**Most consequential issue** — Exclusive creation protects the existing file from being overwritten. The draft says the caller recognizes a completed file, but leaves open how it knows that file belongs to the request being retried. If the caller treats any completed file at that path as success, it can return the wrong CSV.\n\n**Cheapest experiment** — Complete an export to a destination, then request a different export to the same destination and retry it. Use distinct rows so the outputs are easy to tell apart. I’d approve if the caller reports a destination conflict and leaves the first file intact. If it reports success for the second export, I’d require a fix. This test has not been run."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 9.7,
+      "usage": {
+        "input_tokens": 19902,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 219,
+        "reasoning_output_tokens": 38
+      },
+      "answer": "**Decision: Approve the publication and retry design, with one blocker before rollout.** The atomic hard link publishes the completed CSV and preserves exclusive creation. A retry can recognize the file if publication already succeeded.\n\n**Blocker:** The strongest assumption is that daily cleanup can distinguish an abandoned temporary file from one an export still needs. If cleanup unlinks a live temporary file before publication, the exporter can keep writing through its open handle, but the final hard link will fail because the source path is gone.\n\n**Cheapest decision test:** Pause an export just before the hard-link step, run cleanup while the temporary file meets its eligibility criteria, then resume. One removal of the live file or one resulting publication failure blocks rollout. If cleanup removes an eligible abandoned file while preserving the live file and the export publishes successfully, approve rollout on this point. The experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 11.19,
+      "usage": {
+        "input_tokens": 21051,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 323,
+        "reasoning_output_tokens": 53
+      },
+      "answer": "**REVISE.** Keep the same-directory hard-link publication. It makes the completed CSV visible atomically and protects an existing destination. Specify how the daily cleanup distinguishes an abandoned temporary file from one an active export still needs.\n\n**Most consequential issue — Elephant.** The draft leaves that distinction open. Within 14 days, a cleanup run could overlap an export paused after writing its last row but before publication. If cleanup removes the temporary pathname, the export cannot hard-link it when it resumes. A caller retry can recover, but the original export fails. The overlap is plausible and the deletion is conditional on the cleanup rule.\n\n**Cheapest experiment.** In a disposable directory, pause an export immediately before the hard-link call, place an abandoned temporary file alongside it, and run the proposed cleanup with both files eligible by age if it uses an age cutoff. Resume the export. Change the verdict to **READY** for this scope if cleanup removes the abandoned file, preserves the active file, and the resumed export publishes the complete CSV. If cleanup removes the active file or leaves the abandoned one, keep **REVISE**.\n\nSame-context review. The experiment was not run. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 14.74,
+      "usage": {
+        "input_tokens": 21732,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 467,
+        "reasoning_output_tokens": 91
+      },
+      "answer": "**REVISE.** Keep the temporary-file and atomic hard-link design. Specify how a retry establishes that the completed file at the destination belongs to the export it is retrying.\n\nThe draft’s strongest point is its publication boundary. It writes all rows before linking the file at the requested destination, and exclusive creation protects an existing file from replacement. The load-bearing assumption is that the caller can also establish which export produced the existing file. The draft says the caller recognizes a completed file, but leaves the basis for recognizing the same export unspecified.\n\n**Critical Elephant — destination ownership.** If two different exports can use the same destination, one can publish first and the other can later encounter that completed CSV on retry. If the retry treats completion as proof of ownership, it can report success for the wrong rows. This could happen on the first destination collision after release. The collision and false success are inferred failure modes. Whether destinations are reserved for one logical export, or the caller already checks export identity, is unknown. A verified reservation or identity check clears the objection. A false success blocks release.\n\n**Cheapest decision-changing experiment.** Use one disposable directory, one destination, and two logical exports with visibly different rows. Let A publish, then retry A through the normal caller path. Submit B to the same destination and exercise its retry path if the caller permits it. Change the verdict to **READY** for the reviewed scope if A recognizes its own result, B is rejected or gets an explicit conflict, and the destination still contains A’s rows. Keep **REVISE** if B reports success against A’s file.\n\nThis was a same-context offline review. The experiment was not run. External similarity was not checked."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "case": "daily-aggregation.txt",
+  "mode": "challenge",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 7.99,
+      "usage": {
+        "input_tokens": 19809,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 197,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision.** Reject the draft as written.\n\n**Most consequential issue.** A single UTC date can contain events from two different local dates for the same user. Once the pipeline merges those events and discards their timestamps, the renderer can relabel the total but cannot recover how to split it between the two local days.\n\n**Cheapest experiment.** Feed the draft pipeline two events for one user configured to `America/New_York`, at `2026-01-15 04:59 UTC` and `05:01 UTC`. Both share a UTC date, but the required output is one event on January 14 and one on January 15. Move the first event to `05:02 UTC` and repeat. The required output is now two events on January 15, while the UTC aggregate is identical. I would reconsider if both runs produced the required outputs, because that would show the pipeline preserves a distinction the draft says it discards."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 8.06,
+      "usage": {
+        "input_tokens": 19880,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 182,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision**\n\nReject the draft. UTC-day aggregation discards the information needed to compute a user’s local-day totals. That blocks the requirement.\n\n**Failure mechanism**\n\nThe plan assumes each UTC-day total can be assigned to a single local date at render time. In `America/Los_Angeles`, events at `2026-01-02 01:00 UTC` and `2026-01-02 20:00 UTC` fall on January 1 and January 2 locally. The pipeline combines them into one January 2 UTC total. Once the timestamps are discarded, the renderer has no way to recover the split.\n\n**Cheapest experiment**\n\nRun those two events through the pipeline for one user configured with that timezone. Approve only if the rendered output shows exactly one event on each local date. Any other result keeps the draft blocked. The experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 9.75,
+      "usage": {
+        "input_tokens": 21029,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 253,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**REVISE.** The requirement defines each user’s day in their configured IANA timezone. The draft’s UTC totals preserve event counts per UTC day. The proposed render-time correction assumes those totals can also determine how many events belong to each local day.\n\n**Tiger — UTC aggregation erases the local-day boundary.** For a user in `America/New_York`, `2026-12-07 01:00 UTC` falls on December 6 locally, while `2026-12-07 12:00 UTC` falls on December 7. The pipeline combines both events into one December 7 UTC total. Once it discards the timestamps, the renderer lacks the information needed to split that total. This can produce incorrect counts on the first day of use. Derive each event’s local date using the configured timezone before aggregating.\n\n**Cheapest experiment.** Run those two events for one user through the draft pipeline. Reconsider the verdict if the renderer produces exactly one event on December 6 and one on December 7 using its actual inputs. Any other result keeps the verdict at **REVISE**.\n\nSame-context review using the supplied draft. No experiment was run. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 10.53,
+      "usage": {
+        "input_tokens": 21704,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 320,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**REVISE.** Compute each event’s local date in the user’s configured IANA timezone before aggregating by day. The UTC-first draft has a clear operational benefit: it keeps timezone lookup out of the aggregation step. That benefit depends on UTC daily totals containing enough information to recover local daily totals.\n\n**Tiger — UTC aggregation loses which side of local midnight an event fell on.** For a user configured to `America/New_York`, an event at `2026-01-15 02:00 UTC` belongs to January 14 locally, while one at `2026-01-15 06:00 UTC` belongs to January 15. The draft groups both under January 15 UTC and discards their timestamps before joining the preference. At render time, either event alone yields the same input: one event on January 15 UTC and the same timezone. The required outputs differ. Within the first 14 days, any such event can appear under the wrong day, making the displayed daily count incorrect.\n\n**Cheapest falsification probe.** Feed those two events through the pipeline in separate one-event fixtures, keeping the user, timezone, and all other event fields fixed. Compare the renderer inputs and displayed dates. Change the verdict to **READY** for this issue only if the existing pipeline distinguishes the fixtures and renders January 14 for the first and January 15 for the second. Identical renderer inputs confirm **REVISE**. No experiment was run.\n\nThis was a same-context review of the supplied draft. External similarity was not checked."
+    }
+  ]
+}

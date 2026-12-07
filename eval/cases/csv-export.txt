@@ -1,0 +1,1 @@
+A streaming CSV export writes a new file with exclusive creation. It writes rows to a temporary file in the same directory and atomically hard-links the completed file under the requested destination. Interrupted jobs may leave a private temporary file that a daily job removes. The caller can retry with the same destination and recognizes an existing completed file.

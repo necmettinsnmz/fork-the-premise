@@ -1,0 +1,13 @@
+# Run the optional helpers
+
+Use Python 3.10+ and pass absolute paths to the scripts from the installed skill folder. Use `python3` or `py -3` where appropriate. The commands below use paths relative to that folder for readability.
+
+- Draw from a domain: `python scripts/local.py draw --domain engineering`. Use `--seed 17` for a repeatable draw. Use `--domains-dir DIRECTORY` for an explicitly selected directory of version-1 JSON packs. An unknown name fails clearly.
+- Read memory: `python scripts/local.py banlist --mode ideate --domain engineering --topic "generic topic"`. Add brief reusable labels with `--ban "generic wrapper" "cosmetic dashboard"`. The cache keys combine project root, domain, mode, and topic. Writes refresh expiry to 30 days. Use the same generic topic for subsequent runs. Keep private names and source text out of labels.
+- Score options: send an array of objects to `python scripts/local.py pareto` on stdin. Each has a unique string `id` and integer `utility`, `originality`, and `verifiability` fields from 1 to 5. The helper returns the non-dominated objects and preserves ties. Present titles in the user-facing answer.
+- Scan a public topic: `python scripts/probe_external.py --public-query "queue retry design" --sources github hn`. For an approved private query, use `--approved-query` with the exact approved text and explicit `--sources` (`github`, `hn`, `arxiv`). The helper adds the public-repository qualifier on GitHub and encodes the phrase for arXiv. A preview with `--pending-query` never searches. `--offline` overrides every query. No provider response can trigger another request.
+- Export a draft: send selected UTF-8 Markdown on stdin to `python scripts/local.py export --save PATH`. It creates the file exclusively and refuses an existing destination. For an explicit `--handoff`, compose a brief with the question, evidence, unknowns, and decision threshold. Send only that selected material to `export --handoff` for stdout, optionally with `--save PATH`. If the user asks for Repomix, use an already available local installation with a selected file list, subject to the same offline rule. The stdlib export supports a local bundle by accepting the chosen excerpts as input.
+
+Provider statuses include `ok`, `no_results`, `partial`, `unavailable`, `rate_limited`, `offline`, and `approval_required`. A network response is a discovery lead. Verify any claim that matters to the decision.
+
+The cliché cache is `fork-the-premise/banlist.sqlite3` under `%LOCALAPPDATA%` on Windows, `~/Library/Caches` on macOS, or `$XDG_CACHE_HOME` on Linux when set to an absolute path. The Linux fallback is `~/.cache`. The scope is hashed. The labels themselves are stored as SQLite text.

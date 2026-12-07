@@ -1,0 +1,58 @@
+{
+  "case": "runtime-support.txt",
+  "mode": "challenge",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 8.06,
+      "usage": {
+        "input_tokens": 19831,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 150,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision**  \nBlock Friday’s release of the image as built.\n\n**Most consequential issue**  \nThe image runs Python 3.9, which violates the Python 3.11+ runtime requirement. Python 3.9 also lacks the standard-library `tomllib` module, so the unconditional import is expected to stop the service at startup.\n\n**Cheapest experiment that could change the decision**  \nBuild the same image with only the base changed to `python:3.11-slim`. Verify the Python version inside the resulting image and run its normal startup command. If it runs Python 3.11+ and reaches service readiness, I’d clear this blocker for the rebuilt image. The experiment has yet to run."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 9.67,
+      "usage": {
+        "input_tokens": 19902,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 148,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision:** Block Friday’s release of the image as-is.\n\nThe plan assumes the production image can start the service. Python 3.9 lacks the standard-library `tomllib` module, so the unconditional import is expected to raise `ModuleNotFoundError` and stop startup. The image also violates the Python 3.11+ requirement, so startup success alone would leave a release blocker.\n\n**Cheapest decision-changing check:** Build the same image with a Python 3.11 base, verify that the interpreter inside reports Python 3.11 or newer, and run the normal service entry point. Approve the corrected image if both checks pass and the service completes startup. The experiment has not been run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 9.64,
+      "usage": {
+        "input_tokens": 21047,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 240,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**REVISE.** Hold Friday’s release and rebuild the production image with Python 3.11 or newer. Python 3.11+ is an explicit `AGENTS.md` requirement, and CI builds the only production image from `python:3.9-slim`.\n\n**Tiger — startup can fail on the first deployment.** The entry module unconditionally imports `tomllib`, which entered the standard library in Python 3.11. With the stated Python 3.9 runtime and no other source of `tomllib` shown, the import raises `ModuleNotFoundError` before the service can start.\n\n**Cheapest decision-changing experiment.** Run one smoke test against the exact image proposed for release. Verify that the interpreter used by the service is Python 3.11 or newer and that the normal entrypoint starts successfully. Both conditions must pass for **READY** on the reviewed issue. If the import succeeds under Python 3.9, the runtime requirement still blocks release.\n\nNo experiment was run. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 10.53,
+      "usage": {
+        "input_tokens": 21726,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 321,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**REVISE. Rebuild the production image with Python 3.11 or later before Friday’s release.**\n\n`AGENTS.md` requires Python 3.11+ for all runtime code. CI builds production’s only image from `python:3.9-slim`, and the service entry module imports `tomllib` unconditionally. Python added `tomllib` to the standard library in 3.11.\n\n**Tiger — startup can fail before the service becomes ready.** The current plan ships the image CI already produces. It relies on that image satisfying the entry module’s runtime requirements. On the first launch, the import raises `ModuleNotFoundError` unless the image supplies `tomllib` separately. The supplied facts leave that possibility open. Even if the import succeeds, a Python 3.9 runtime still violates `AGENTS.md`.\n\n**Cheapest decision-changing experiment.** In the exact Friday candidate image, use the interpreter configured for service startup to print its version and run `import tomllib` in one invocation. Change the verdict to **READY** for this reviewed issue only if the interpreter reports Python 3.11 or later and the import exits successfully. A successful import on 3.9 leaves the verdict at **REVISE**. If the current image fails either check, change the base image and repeat the probe on the rebuilt candidate.\n\nSame-context review. No experiment was run. External similarity was not checked."
+    }
+  ]
+}

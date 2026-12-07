@@ -1,0 +1,58 @@
+{
+  "case": "state-migration.txt",
+  "mode": "challenge",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 7.78,
+      "usage": {
+        "input_tokens": 19824,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 143,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision**  \nHold approval pending a targeted restart test in staging.\n\n**Most consequential issue**  \nA crash after commit but before the checkpoint is saved can leave the checkpoint behind the committed data. The idempotent upsert protects against duplicate target rows during replay. The draft leaves open whether a restart finishes the migration with accurate migrated and remaining counts.\n\n**Cheapest experiment that would change the decision**  \nStage 101 pending rows so there is one full batch and one row left. Stop the migration immediately after the first batch commits, before it writes the checkpoint, then restart it. Approve if it finishes with exactly one target row per original ID and reports 101 migrated and zero remaining."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 7.88,
+      "usage": {
+        "input_tokens": 19895,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 190,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision**\n\nApprove. The described design supports safe retries, and the supplied facts establish no blocker. A crash-recovery check is an optional improvement.\n\n**Most consequential issue**\n\nThe strongest assumption is that replay is idempotent by original row ID. A crash after commit but before the checkpoint write leaves the checkpoint behind the committed data, so a restart can replay up to 100 rows. The stated upsert handles that replay. Staging rollback testing does not establish recovery across this specific crash window.\n\n**Cheapest decision-changing experiment**\n\nUse one 100-row batch in staging. Stop the migration immediately after commit and before the checkpoint write, then restart it. Keep approval if it finishes with exactly one destination row per original ID, the expected values, and counts of 100 migrated and zero remaining. Any missing, duplicate, or incorrect row, or any count mismatch, changes the decision to hold.\n\nThe experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 11.28,
+      "usage": {
+        "input_tokens": 21044,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 331,
+        "reasoning_output_tokens": 36
+      },
+      "answer": "**REVISE.** Specify how online rollback reconciles the checkpoint before the migration resumes. The design has a sound retry mechanism: the checkpoint advances only after commit, and the upsert keyed by original row ID makes replay safe if a commit succeeds before the checkpoint is written. The draft also reports that online rollback was tested in staging.\n\n**Elephant — rollback followed by resume.** Within 14 days, an operator could roll back a committed batch after its checkpoint advances, then restart the migration. If rollback makes those rows pending again and resume uses the retained checkpoint to exclude them, the rows can be skipped. Idempotency protects rows the migration revisits. The draft leaves checkpoint behavior across rollback unspecified, so this is a conditional failure.\n\n**Cheapest decision-changing experiment.** In staging, commit and checkpoint one 100-row batch, roll it back through the normal online path, then restart from the persisted state. Check the migrated result by original row ID. If any of the 100 IDs is missing when the resumed migration finishes, keep **REVISE**. If all 100 are present exactly once and the migrated and remaining counts agree with the row-level result, change to **READY** for the reviewed scope.\n\nSame-context review. The experiment has not been run, and external similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 12.25,
+      "usage": {
+        "input_tokens": 21721,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 370,
+        "reasoning_output_tokens": 77
+      },
+      "answer": "**READY for the reviewed scope.** The draft migrates pending rows in transactions of 100, then writes a checkpoint after commit. Reprocessing uses an idempotent upsert keyed by the original row ID. The draft reports that online rollback was tested in staging and that the migration records migrated and remaining counts.\n\n**Most consequential issue — recovery between commit and checkpoint.** If the process stops in that window, the batch is committed while the checkpoint is stale. Replaying the batch should be safe because of the idempotent upsert. Whether restart can still reach every pending row is unknown because the draft gives no restart selection rule. This is a **Paper Tiger** on the supplied evidence. The interruption window is real, and a restart that skips pending rows or fails to advance would make it a blocker.\n\n**Cheapest decision-changing experiment.** Use 101 pending rows so one row remains after the first batch. Stop the process immediately after the first 100 commit and before the checkpoint write, then restart and let the migration finish. Check for exactly one migrated record per original ID, zero pending rows, and reported totals of 101 migrated and zero remaining. Any missing or duplicate record, stalled progress, or incorrect final count changes the verdict to **REVISE**. A passing result supports **READY** for this restart case.\n\nSame-context, offline review. External similarity was not checked. The experiment was not run."
+    }
+  ]
+}

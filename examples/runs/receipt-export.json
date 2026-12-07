@@ -1,0 +1,58 @@
+{
+  "case": "receipt-export.txt",
+  "mode": "challenge",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 7.7,
+      "usage": {
+        "input_tokens": 19816,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 137,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision**  \nReject the draft as written.\n\n**Most consequential issue**  \nInteger division discards the cents before formatting. A total of 101 cents would display as `1.00`, so the receipt would show the wrong amount paid and fail exact-cent reconciliation. Formatting to two decimal places cannot recover the discarded cent.\n\n**Cheapest experiment that could change the decision**  \nExport a single receipt for a total of 101 cents and check that the displayed amount is `1.01`. A passing result would show that the implementation preserves cents for this case and would prompt a reassessment of whether the draft describes the actual behavior. No experiment has been run."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 6.41,
+      "usage": {
+        "input_tokens": 19881,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 104,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision:** Block the draft. The assumption that formatting to two decimal places preserves exact cents is false. Integer division discards the cents before formatting, so a total of 123 cents would display as `1.00` instead of `1.23`. That breaks exact reconciliation.\n\n**Cheapest experiment:** Export one receipt for a total of 123 cents. Approve if the displayed amount paid is exactly `1.23`. Keep the block if it differs. The experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 8.17,
+      "usage": {
+        "input_tokens": 21030,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 186,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**REVISE.** Keep integer cents and format the receipt using both the whole-dollar quotient and the cents remainder.\n\n**Tiger — loss of cents.** Integer cents preserve the exact total in checkout. The exporter assumes that formatting the integer quotient to two decimal places will preserve that precision. For a total of 1,234 cents, integer division yields `12`, which formats as `12.00`. The first receipt with a nonzero cents remainder could therefore understate the amount paid and fail exact reconciliation.\n\n**Cheapest experiment.** Pass a total of 1,234 cents through the actual receipt exporter and inspect the amount paid. `12.34` would change the verdict to **READY** for this issue by falsifying the predicted loss of cents. `12.00` confirms **REVISE**. The experiment was not run.\n\nSame-context review. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 8.39,
+      "usage": {
+        "input_tokens": 21713,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 196,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**REVISE.** Keep integer cents and change the receipt formatter to preserve them. Integer division by 100 discards the remainder before formatting. For example, a total of `1234` cents would display as `12.00`, so the receipt would understate the payment by 34 cents and fail exact reconciliation. The draft works for totals divisible by 100. It provides no guarantee that every total meets that condition.\n\n**Cheapest decision-changing experiment.** Pass `1234` cents through the actual receipt exporter and inspect the amount paid. If it displays exactly `12.34`, the exporter preserves cents in this case and I would withdraw this objection to the implementation. Any other value keeps the **REVISE** verdict. The experiment was not run. This was a same-context review, and external similarity was not checked."
+    }
+  ]
+}

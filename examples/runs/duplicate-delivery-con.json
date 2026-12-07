@@ -1,0 +1,58 @@
+{
+  "case": "duplicate-delivery.md",
+  "mode": "challenge",
+  "stance": "con",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 10.23,
+      "usage": {
+        "input_tokens": 19940,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 295,
+        "reasoning_output_tokens": 36
+      },
+      "answer": "**Decision:** Request a targeted revision before implementation. The failure is in how the worker records completion, so the draft does not establish a need to start over.\n\n**Most consequential issue:** The worker treats a committed event ID as proof that the notification was sent. If it stops after committing the insert but before the provider accepts the request, either worker can pick up the redelivery, find the existing ID, and acknowledge the message. The event then produces zero notifications and the queue will never redeliver it. A provider failure before acceptance leads to the same outcome.\n\n**Cheapest experiment that would change the decision:** Use one event, two worker instances, and a disposable provider stub that counts notifications by idempotency key. In separate runs, stop the first worker immediately after the database commit and immediately after provider acceptance but before queue acknowledgment. Let the second worker process the redelivery. The current draft predicts zero notifications in the first run. I would approve a targeted revision for implementation if both runs ended with exactly one notification and an acknowledged message. The second run checks that retrying an unfinished event uses the stable event ID as the provider key, so a retry after acceptance does not send a duplicate. The stub checks the worker logic under that idempotency assumption."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 9.41,
+      "usage": {
+        "input_tokens": 20015,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 253,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision**\n\nBlock the draft as written. Keep the queue and stable event IDs. The blocker is treating a committed event ID as proof that the provider accepted the notification.\n\n**Failure mechanism**\n\nA worker can commit the insert and stop before making the HTTP request. On redelivery, the other worker finds the existing ID and acknowledges the message. The queue then stops redelivering it, and the event produces zero notifications. A provider failure before acceptance leads to the same outcome.\n\n**Cheapest decision-changing test**\n\nUse one event and a stub provider that records acceptances. Stop the worker immediately after the database commit, then let the other worker handle redelivery. The cutoff is exactly one provider acceptance by the time the message is acknowledged. Zero or more than one blocks approval. The draft predicts zero. A pass would clear this specific blocker. Before approving a repair, repeat the test with the stop immediately after provider acceptance and before acknowledgment, using the same cutoff.\n\nA targeted repair would let unfinished events retry and use the stable event ID as the provider’s idempotency key. Both behaviors matter. The retry closes the lost-notification window, and provider idempotency addresses duplicate sends after acceptance. A rewrite is optional.\n\nNo experiment was run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 13.62,
+      "usage": {
+        "input_tokens": 21158,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 436,
+        "reasoning_output_tokens": 37
+      },
+      "answer": "## Decision — REVISE\n\nThe draft aims to produce one notification per accepted event even if a worker stops mid-flight. The stable event ID and unique database key give both workers a shared way to detect redelivery. The design assumes that a committed event ID proves the notification was sent.\n\n## Tiger — Redelivery can silently drop a notification\n\nA worker can commit the event ID and stop before sending the HTTP request. On redelivery, the second worker finds the existing ID and acknowledges the message. The provider has accepted zero requests, and the queue will never redeliver the event again. The draft’s explicit path for a provider failure before acceptance leads to the same outcome.\n\nKeep the queue and stable event IDs. Record delivery as pending until the provider confirms acceptance, retry pending events on redelivery, and pass the event ID as the provider’s idempotency key. This repair depends on the provider deduplicating retries across the relevant retry window. The draft establishes that the provider accepts a key, while its deduplication guarantees remain unspecified.\n\n## Cheapest decision-changing experiment\n\nUse one disposable fixture with two workers, a queue, a database, and a fake provider that counts accepted notifications and deduplicates by key. Run one event per crash point. First, stop the worker immediately after the database commit and before the HTTP request. The current draft predicts zero acceptances after redelivery and acknowledgment.\n\nThen run the repaired flow at that same crash point and immediately after provider acceptance but before the worker records completion. The cutoff is **exactly one provider acceptance per event and successful queue acknowledgment in both cases**. Passing would clear this objection for the repaired flow under the fixture’s provider behavior. A count of zero or two keeps the verdict at REVISE.\n\nSame-context review. No experiment was run. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 15.66,
+      "usage": {
+        "input_tokens": 21841,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 560,
+        "reasoning_output_tokens": 105
+      },
+      "answer": "**REVISE.** Keep the stable event ID and unique database key. The draft’s critical flaw is that it treats a committed event ID as proof that the provider accepted the notification. The insert commits before the HTTP request, so those two facts can diverge.\n\n### Most consequential issue\n\n**Tiger — an event can be acknowledged with zero notifications.** A worker commits the insert, then stops before the provider accepts the request. On redelivery, either worker finds the existing key and acknowledges the message. The queue will never redeliver it again. A provider failure before acceptance produces the same outcome through the draft’s explicit retry path. This is a failure sequence derived from the draft.\n\nThe unique key gives both workers a shared record of the event. Give that record distinct pending and completed states, and send the stable event ID as the provider’s idempotency key on every attempt. A redelivery of a pending event must be able to retry. Record completion after confirmed provider acceptance, then acknowledge. This preserves the approach, provided the provider deduplicates repeated requests with the same key and gives the retry enough information to confirm acceptance.\n\n### Cheapest decision-changing experiment\n\nUse one disposable fixture, deliver the same event ID twice per trial, and record provider acceptances and queue acknowledgments. Run the draft with the worker stopped immediately after the insert commits. Then try the proposed repair at two cut points:\n\n- **Before provider acceptance.** Redelivery must result in exactly one acceptance and an eventual acknowledgment.\n- **After provider acceptance but before completion is recorded.** Redelivery must reuse the same key, leave the acceptance count at exactly one, and eventually acknowledge the message.\n\nZero acceptances, two acceptances, or failure to reach acknowledgment blocks **READY**. Passing both trials with the provider’s actual idempotency behavior would clear the blocker in this review. A stub can demonstrate the draft’s lost-notification path and check the repair’s worker logic. The supplied material establishes that the provider takes a key, while its behavior on replay remains unknown.\n\nNo experiment was run. This was a same-context review. External similarity was not checked."
+    }
+  ]
+}

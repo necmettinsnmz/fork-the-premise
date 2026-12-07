@@ -1,0 +1,58 @@
+{
+  "case": "group-notifications.txt",
+  "mode": "challenge",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 7.76,
+      "usage": {
+        "input_tokens": 19817,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 143,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision:** Hold approval pending a mixed-workload test.\n\n**Most consequential issue:** One event for the imported group schedules 100,000 database queries through the same queues and worker pool as account events. That burst can delay account events past one second. The design establishes the risk, and actual latency is unknown.\n\n**Cheapest experiment:** In a test environment with the proposed queue and pool settings, trigger one event for the 100,000-member group and submit account events while the group work is queued and running. Measure account-event latency from enqueue to completion. I’d approve for the tested workload if every sampled account event finishes within one second. Any miss would keep the hold in place."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 8.28,
+      "usage": {
+        "input_tokens": 19888,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 191,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision**\n\nBlock rollout on the shared pool until account events meet the one-second target during a 100,000-member group event.\n\n**Most consequential issue**\n\nThe draft assumes the shared queues and workers can keep account events within one second while a single group event schedules 100,000 independent database queries. Group work can fill the queues or occupy the workers, leaving account events waiting long enough to miss the target. The supplied facts establish that failure mechanism. Whether it occurs depends on scheduling and capacity.\n\n**Cheapest decision-changing experiment**\n\nUse the existing queues and pool. Trigger one event for a 100,000-member group and submit account events while the group work is queued and running. Measure each account event from submission to completion. If any takes more than one second, keep rollout blocked. If all finish within one second, approve the tested workload. Larger groups and overlapping group events remain unverified.\n\nThe experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 10.17,
+      "usage": {
+        "input_tokens": 21037,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 285,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**REVISE.** A single event for the imported group schedules 100,000 query jobs into the same queues and worker pool as account events. The draft’s load-bearing assumption is that account events can still complete within one second while that work is queued and running.\n\n**Tiger — shared-queue contention.** If the group receives an event in the next 14 days, its fan-out can make an account event wait behind group work long enough to miss the one-second target. The draft establishes the size of the burst and the shared resources. Whether the target is missed depends on scheduling and database capacity. Limit how much group work can compete for shared capacity at once.\n\n**Cheapest decision-changing experiment.** In a disposable environment using the intended queue policy, worker configuration, and representative database query times, enqueue one event for the 100,000-member group. Submit account events as the group jobs are queued and while the backlog is draining. Measure each account event from enqueue to completion. Any result over one second keeps the verdict at **REVISE**. If every probe completes within one second, change the verdict to **READY** for the tested single-burst scenario.\n\nNo experiment was run. This was a same-context review. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 12.92,
+      "usage": {
+        "input_tokens": 21716,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 384,
+        "reasoning_output_tokens": 54
+      },
+      "answer": "**REVISE.** Keep per-member processing, but bound how much of the shared queue and worker capacity a single group event can occupy. The load-bearing assumption is that account events can still finish within one second while a large group event is being processed.\n\n**Tiger — group fan-out can delay account events.** The draft schedules one database query per member, so one event for the imported group schedules 100,000 queries through the same queues and pool used by account events. A plausible failure in the first 14 days is that an account event arrives during that burst, waits behind group work or for a worker, and misses its one-second target. The fan-out and shared capacity are explicit. A deadline miss is inferred because queue policy, worker capacity, and query duration are unknown.\n\n**Cheapest decision-changing experiment.** In a disposable fixture using the draft’s queue policy, worker limits, and representative query timings, time an account event by itself. Then trigger one 100,000-member group event and submit the same account event while group work is accumulating and again while workers are busy draining it. Measure from enqueue to completion. If the baseline meets one second and any loaded run exceeds it, retain **REVISE**. If both loaded timings meet one second under representative conditions, change to **READY** for the supplied 100,000-member case. Uncapped membership leaves larger bursts outside that finding.\n\nNo experiment was run. This was a same-context review, and external similarity was not checked."
+    }
+  ]
+}

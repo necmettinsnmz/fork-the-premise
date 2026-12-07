@@ -1,0 +1,1 @@
+A state migration iterates pending rows in a transaction and writes a checkpoint only after commit. Reprocessing is an idempotent upsert keyed by the original row ID. The migration runs in batches of 100 with online rollback tested in staging, and records migrated and remaining counts.

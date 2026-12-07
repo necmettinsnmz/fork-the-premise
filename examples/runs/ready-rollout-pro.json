@@ -1,0 +1,58 @@
+{
+  "case": "ready-rollout.md",
+  "mode": "challenge",
+  "stance": "pro",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 9.72,
+      "usage": {
+        "input_tokens": 20007,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 230,
+        "reasoning_output_tokens": 57
+      },
+      "answer": "**Decision.** Start implementing. The one-hour rollout has explicit stop conditions, a named rollback owner, and rollback and expiry tested in staging.\n\n**Most consequential issue.** The reported replay shows 95 ms p95 and under 0.1% errors, but the draft does not say whether it included the added autocomplete traffic expected at 5% or measured existing search under that combined load. The main unresolved risk is that autocomplete could degrade existing search while staying within its own thresholds.\n\n**Cheapest experiment that would change the decision.** Reuse the current load replay. Compare existing search alone with the same workload plus estimated autocomplete traffic from the 5% cohort. Measure both separately. If the added traffic pushes existing search outside its established latency or error SLO, hold the rollout and address the capacity issue before exposing users."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 9.11,
+      "usage": {
+        "input_tokens": 20076,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 215,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision.** Approve implementation and the one-hour rollout to 5% of signed-in users. The rollout is bounded, existing search remains available, and the on-call engineer has tested both rollback paths. The supplied evidence supports no blocker.\n\n**Most consequential assumption.** The 5% cohort’s aggregate typing traffic will fit within the existing endpoint’s spare capacity. The replay’s 95 ms p95 and error rate below 0.1% are encouraging, but the draft gives no evidence that the replay included concurrent autocomplete traffic. Per-account limits bound individual usage, while overlapping requests across accounts can still contend with existing search and push it outside its SLOs.\n\n**Decision-changing experiment.** As an optional pre-launch check, reuse the current load replay and add autocomplete traffic at the expected 5% trial rate. If existing search breaches either SLO, autocomplete p95 exceeds 200 ms for five minutes, or autocomplete errors exceed 1%, hold the rollout. Otherwise, proceed with the stated production safeguards. The experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 12.61,
+      "usage": {
+        "input_tokens": 21223,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 337,
+        "reasoning_output_tokens": 46
+      },
+      "answer": "**READY to start implementation.** The decision covers a one-hour autocomplete trial for 5% of signed-in users, aimed at collecting production latency and selection-rate data while keeping existing search within its service-level objectives. The strongest evidence is the combination of bounded request work, a load replay at 95 ms p95 with under 0.1% errors, and staging tests of both rollback paths.\n\n**Most consequential issue — Paper Tiger.** The load-bearing assumption is that existing search has enough capacity to absorb the additional autocomplete calls. The draft gives replay results but leaves the replay’s traffic mix unspecified. If autocomplete calls compete with existing search for endpoint capacity, search latency or errors could breach an SLO during the first trial, before the on-call engineer disables the flag. The separate monitoring and tested rollback limit the exposure enough to proceed with implementation.\n\n**Cheapest decision-changing experiment.** Repeat the existing load replay with the expected autocomplete request stream from the 5% cohort added. Measure existing search separately against its established latency and error SLOs. If either SLO is breached with autocomplete added and stays within bounds in the baseline replay, change the verdict to **REVISE** before production exposure.\n\nSame-context review. The proposed experiment was not run. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 14.16,
+      "usage": {
+        "input_tokens": 21902,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 444,
+        "reasoning_output_tokens": 65
+      },
+      "answer": "**READY for the one-hour trial at 5% of signed-in users.** The supplied load replay reports p95 latency of 95 ms and an error rate below 0.1%, both inside the trial’s stop thresholds. The draft also bounds request rate per account and work per request, keeps existing search available if autocomplete fails, and assigns flag ownership to an on-call engineer who tested manual rollback and automatic expiry in staging.\n\n**Most consequential issue: autocomplete could push existing search outside its SLOs.** The draft reuses an existing endpoint, and 5% of signed-in users does not establish how many autocomplete requests will arrive at once. Per-account limits still leave room for concurrent bursts across accounts. If that traffic consumes capacity needed by existing search, the fallback can remain available while its latency or error rate worsens. This is a **Paper Tiger** on the supplied evidence. The replay results are favorable, its coverage of concurrent traffic is unspecified, and the trial has a direct stop rule for existing-search degradation. In a 14-day pre-mortem, the plausible failure occurs during the trial hour itself. Existing search breaches an SLO before the flag is turned off.\n\n**Cheapest decision-changing experiment.** Reuse the existing load replay. Compare search-only traffic with the same traffic plus a short burst of autocomplete requests representing the 5% cohort, with requests spread across accounts and the planned client and server limits in place. If search stays within its SLOs in the baseline but its p95 or error rate crosses an established SLO with autocomplete added, change the verdict to **REVISE** before launching the trial. If both runs stay within the SLOs, keep **READY** for the bounded trial. This experiment was not run.\n\n*Same-context review of the supplied draft. External similarity was not checked.*"
+    }
+  ]
+}

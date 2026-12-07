@@ -1,0 +1,58 @@
+{
+  "case": "display-preference.txt",
+  "mode": "challenge",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 8.77,
+      "usage": {
+        "input_tokens": 19824,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 199,
+        "reasoning_output_tokens": 42
+      },
+      "answer": "**Decision:** Proceed with the rollout. The team has accepted temporary inconsistency on old clients until their planned sunset in one week.\n\n**Most consequential issue:** The draft says the flag can stop the rollout, but it leaves open what current clients will display after the flag is turned off. Because writes populate the new key, a preference changed during the rollout could appear to revert if disabling the flag makes the client read only the old key.\n\n**Cheapest experiment:** Take one existing setting, enable the flag, change the preference in a current client, then disable the flag and reload that client. If it shows the old value or the default instead of the saved change, hold the rollout until the flag can stop it while preserving access to the latest saved value."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 8.7,
+      "usage": {
+        "input_tokens": 19895,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 164,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "**Decision: Approve.** The plan preserves existing settings, accepts one week of stale values on old clients, and gives the team a flag to stop the rollout. The supplied facts establish no blocker.\n\n**Most consequential assumption.** When both keys exist and disagree, the new client must prefer the new key. Otherwise, a user with an existing setting could save a change and still see the old value after reopening. That would extend the accepted inconsistency to new clients.\n\n**Cheapest decision-changing experiment.** Start with only the old key populated. On a new client, confirm the existing value appears, save a different value, then reopen the client. If either read shows the wrong value, hold the rollout. If both reads are correct, keep the approval. The experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 12.97,
+      "usage": {
+        "input_tokens": 21046,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 282,
+        "reasoning_output_tokens": 37
+      },
+      "answer": "**READY.** Dual reads keep existing settings usable, the rollout has a stop flag, and the team accepts stale values on old clients until their planned sunset in one week.\n\n**Most consequential issue — Paper Tiger.** The draft leaves read precedence unspecified when both keys exist. After a user changes the preference, the old copy can still hold the previous value. If a new client reads that copy first, it can display the stale value on the very client that saved the change. The draft supports this failure path, but gives no evidence that the reader actually behaves that way.\n\n**Cheapest decision-changing experiment.** Seed one local fixture with the old key set to `false`. Save `true` through the new client, keep both copies in the fixture, and reload through the new client. If it displays `false`, change the verdict to **REVISE** and make the new key take precedence when both are present. If it displays `true`, keep **READY**.\n\nSame-context review. The experiment was not run, and external similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 11.75,
+      "usage": {
+        "input_tokens": 21721,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 349,
+        "reasoning_output_tokens": 89
+      },
+      "answer": "**REVISE.** Keep the dual-read rollout and specify which key wins when both are present. The one-week sunset limits the accepted inconsistency on old clients. The stop flag and continued access to existing settings support a staged rollout.\n\n**Most consequential issue — Tiger.** The draft says writes populate the new key, so an existing user can have two different values. It leaves read precedence unspecified. If an updated client prefers the old copy, the user can save a change and see the stale value on their next visit, even after old clients sunset. The conflicting state follows from the draft. The reader’s behavior is unknown. Require updated clients to use the new value when present and fall back to the old key when the new key is absent.\n\n**Cheapest decision-changing experiment.** Use one synthetic settings record with only the old value. Read it through the updated client, save a different value through the normal write path, then reload while both keys are present. Move to **READY** for the reviewed scope if the first read shows the old value and the reload shows the newly saved value. Either mismatch keeps **REVISE**.\n\nThe experiment was not run. This was a same-context review using only the supplied draft. External similarity was not checked."
+    }
+  ]
+}

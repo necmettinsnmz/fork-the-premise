@@ -1,0 +1,58 @@
+{
+  "case": "consumer-repeat-use.md",
+  "mode": "unblock",
+  "stance": "neutral",
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "reasoning_effort": "low",
+  "runs": [
+    {
+      "condition": "vanilla",
+      "seconds": 9.64,
+      "usage": {
+        "input_tokens": 19829,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "### Bottleneck\n\nBorrowing solves an immediate problem. Once the job is done, people have little reason to reopen the app. The likely bottleneck is that the library doesn’t come to mind when the next job arises. The case doesn’t establish how often borrowers have another job that calls for a tool.\n\n### Reversible change\n\nUse one slot in the existing weekly newsletter to feature a specific job and a tool members can borrow for it. For example, “Putting up shelves this weekend? Borrow a stud finder.” Volunteers can prepare one item a week and drop the slot if it doesn’t help.\n\n### Smallest offline test\n\nRecruit 20 previous borrowers who have a suitable job planned in the next two weeks. Randomly give 10 a paper copy of the usual newsletter and 10 the same newsletter with the job-and-tool item. Use the paper checkout log to count how many people in each group borrow the featured tool within 14 days. Count each person once.\n\nSet the threshold in advance. Try the newsletter slot for a month if at least **three more people** borrow the featured tool in the test group than in the control group. Otherwise, keep the usual newsletter. This is a pilot decision rule for a small sample. The result would apply first to borrowers who already have a relevant job coming up."
+    },
+    {
+      "condition": "baseline",
+      "seconds": 10.03,
+      "usage": {
+        "input_tokens": 19896,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 246,
+        "reasoning_output_tokens": 0
+      },
+      "answer": "Approve a one-issue newsletter pilot with a paper reservation test. Borrowers usually leave satisfied, and the app gives them little reason to return until another job comes up. The strongest assumption is that some past borrowers already have a near-term job and would borrow again if the newsletter made the right tool easy to reserve. If those jobs are too infrequent, even a well-targeted newsletter will generate few loans.\n\nFeature one available tool for a specific job in the weekly newsletter. Offer a reply-to-reserve option and track reservations and pickups on paper. This fits the existing weekly schedule and can end after one issue.\n\nRandomly split 40 past borrowers into two groups. Send 20 the usual newsletter and 20 the same issue with the tool offer. Over 14 days, count how many people in each group complete any new loan using the paper checkout log. **Repeat the pilot if at least three more people borrow in the offer group. Otherwise, drop the offer in its current form.** This is a practical cutoff for deciding whether to spend another issue on it.\n\nConfirming tool availability and assigning a volunteer to handle replies are prerequisites. Refining the copy can wait. The experiment was not run."
+    },
+    {
+      "condition": "quick",
+      "seconds": 11.74,
+      "usage": {
+        "input_tokens": 20897,
+        "cached_input_tokens": 17536,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 356,
+        "reasoning_output_tokens": 37
+      },
+      "answer": "### Bottleneck\n\nBorrowers usually get what they need, so they have little reason to reopen the app until another project comes up. The working hypothesis is that some of those projects go ahead without the borrower thinking of the library. The case reports no prior repeat-borrowing intervention. The team can edit the weekly newsletter and run a paper test, and daily updates exceed its staffing capacity.\n\n### Reversible way out\n\nAdd one project-specific prompt to a single weekly newsletter. For example, “Putting up shelves this weekend? Borrow a stud finder.” Choose a tool the library has available and point readers to the usual borrowing process. This puts the library in mind when a tool could help, with one newsletter edit and no app changes.\n\n### Proposed experiment\n\nRandomly split 40 newsletter subscribers who have borrowed before into two groups of 20. Send the usual newsletter to one group and the same issue with the project prompt to the other. For seven days, use a paper tally at checkout to count how many people in each group complete at least one repeat loan. Count each borrower once.\n\n**Decision threshold:** If the prompt group produces at least three more repeat borrowers than the usual-newsletter group, test the prompt for another issue. Otherwise, drop this version. Three extra borrowers is a practical cutoff for deciding whether to continue, and a trial this small can only provide an early signal.\n\nThe experiment is proposed and unrun. External similarity was not checked."
+    },
+    {
+      "condition": "deep",
+      "seconds": 19.02,
+      "usage": {
+        "input_tokens": 21580,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 729,
+        "reasoning_output_tokens": 64
+      },
+      "answer": "## Bottleneck\n\nBorrowers usually get what they need, and they rarely reopen the app afterward. The library wants more repeat borrowing and can change its weekly newsletter or run a paper test within its volunteer schedule. The case reports no previous retention experiments.\n\nThe likely bottleneck is the gap between finishing one job and having another concrete reason to borrow. App visits alone cannot tell the team whether borrowers have few follow-on projects or whether they have projects but overlook the library when planning them. More frequent reminders would cost volunteer time and could reach people before they have a reason to borrow.\n\n## One reversible way out\n\nAt tool return, offer a small paper card with two prompts: “What’s your next job?” and “When might you start?” A borrower who already has a job in mind can write it down, name a tool they might borrow, and keep the card. This uses a conversation the team already has and gives the borrower a reminder tied to their own project. The team can stop by removing the cards.\n\n| Option | Mechanism | Utility | Originality | Verifiability |\n|---|---|---:|---:|---:|\n| Next-job card at return | The borrower sets a cue tied to a job they already intend to do. | 4 | 4 | 5 |\n| Project suggestion in the weekly newsletter | A seasonal task and a relevant tool give readers a reason to borrow. | 3 | 2 | 3 |\n| Paper list of upcoming tool needs | Borrowers name a job and volunteers flag a relevant tool before they start. | 4 | 3 | 3 |\n\nThese are same-context judgments on a 1–5 scale. The card leads on all three criteria because it uses the borrower’s own plans, fits an existing interaction, and can be tested directly against the usual return process. The newsletter is easy to change but reaches readers at varying stages of project planning. The list could help people choose a tool, with added volunteer follow-up. External similarity was not checked.\n\n## Smallest experiment\n\n**Proposed and unrun.** At the next two staffed return sessions, randomly assign 20 distinct returning borrowers to receive either the card offer or the usual return process, 10 per group. Use shuffled slips for assignment. Count everyone assigned to the offer group, including borrowers who decline. Using the ordinary checkout record, tally how many people in each group make at least one new loan within 30 days of their return.\n\n**Decision threshold.** Run one larger round if at least **3 of 10** borrowers offered the card borrow again and the offer group records **at least two more repeat borrowers** than the usual-process group. Otherwise, stop this version. This is a threshold for spending volunteer time on another round. With 20 people, a difference of two borrowers can arise by chance.\n\nKeep one anonymous tally of how many offered borrowers write down a job. If few can name one, the return desk may be too early to set a useful cue. If several name a job but borrowing stays flat, the card may be too weak to affect what they do next."
+    }
+  ]
+}

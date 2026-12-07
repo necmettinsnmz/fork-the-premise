@@ -1,0 +1,1 @@
+The team wants to test a local pure-function cache for one slow computation. Inputs are immutable and bounded, the cache is capped at 128 entries, and tracing measures hit rate and p95. The feature flag bypasses the cache and the function already has a correctness oracle.

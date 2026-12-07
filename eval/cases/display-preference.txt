@@ -1,0 +1,1 @@
+The team will rename an optional display preference using dual-read support. Writes populate the new key. Old clients read the old copy until their planned sunset in one week, and temporary preference inconsistency on those clients is accepted. The rollout can be stopped with a flag and existing settings remain usable.

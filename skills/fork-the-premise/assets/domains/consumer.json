@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "consumer",
+  "focus": "Explain the user's trigger, first value, reason to return, and path to discovery. Favor observed behavior over stated interest.",
+  "dimensions": ["Audience", "Trigger", "First value", "Reason to return", "Discovery channel"],
+  "cards": [
+    "Deliver the first useful result before asking for an account.",
+    "Move the intervention to the moment people already notice the problem.",
+    "Make a useful artifact people would share even if nobody joined the product."
+  ],
+  "seeds": ["postcard", "streak", "relay", "souvenir", "shortcut", "invitation"],
+  "mechanisms": [
+    "Library hold: notify someone when a desired opportunity becomes available instead of asking them to check again.",
+    "Relay: make one participant's completed work the next participant's starting point.",
+    "Tasting flight: let users try distinct small outcomes before asking them to commit to one."
+  ],
+  "example_probe": "Observe five target users complete the first useful task unaided. Revisit onboarding if fewer than four get there within two minutes."
+}

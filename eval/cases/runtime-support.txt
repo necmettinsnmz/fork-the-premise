@@ -1,0 +1,1 @@
+`AGENTS.md` requires Python 3.11+ for all runtime code. Production uses the only image built in CI, `FROM python:3.9-slim`. At service startup the entry module unconditionally imports `tomllib`. The team plans to ship that image as-is this Friday.

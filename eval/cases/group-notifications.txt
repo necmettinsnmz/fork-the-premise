@@ -1,0 +1,1 @@
+Every new group event schedules one independent database query per member in a shared worker pool. Groups have no membership cap. One customer imports a 100,000-member group. The same queues and pool handle account events that should finish within one second.
